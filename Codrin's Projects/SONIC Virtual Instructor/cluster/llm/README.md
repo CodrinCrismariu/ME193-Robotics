@@ -6,7 +6,7 @@ read its yaw or send an MQTT message. This folder holds everything that turns th
 `chris-v1`: dataset generation, LoRA training, export to the UNO Q's file format, and the behaviour test.
 
 Explainer film (LLM internals and LoRA, about the same material as this page):
-[films/llm_lora/LLM_and_LoRA.gif](../../films/llm_lora/LLM_and_LoRA.gif) (silent preview; the MP4 with sound is kept off git) (script and fact sheet:
+`films/llm_lora/` (the rendered film is kept off git) (script and fact sheet:
 [films/llm_lora/script.md](../../films/llm_lora/script.md)).
 
 | File | What it does |

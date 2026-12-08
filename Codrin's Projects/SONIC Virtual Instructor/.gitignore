@@ -19,3 +19,4 @@ films/llm_lora/tex_cache/
 # Videos stay on the laptop; the README shows GIF previews
 *.mp4
 *.webm
+films/**/*.gif

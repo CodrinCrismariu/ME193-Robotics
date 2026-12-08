@@ -4,10 +4,10 @@ Two short films made with [Manim](https://www.manim.community/) (the animation l
 
 | Film | Length | Narration | What it shows |
 |---|---|---|---|
-| [**Chris's Retirement Plan**](explainer/Chris_Retirement_Plan.gif) | 1:56 | The professor's voice, cloned with Qwen3-TTS 1.7B | The whole system: speech → Uno Q tutor → tool calls → text-to-motion → SONIC on the G1, with the professor's 3D face lip-syncing the narration |
-| [**How the LLM and LoRA work**](llm_lora/LLM_and_LoRA.gif) | 3:02 | Codrin's own recording | Inside the tutor: tokens, the 16-block hybrid stack, attention (Q, K, V, softmax, causal mask, 32 heads), next-token sampling and tool-call tokens, then LoRA (W + BA, rank 32), training data, merging and 4-bit export |
+| **Chris's Retirement Plan** | 1:56 | The professor's voice, cloned with Qwen3-TTS 1.7B | The whole system: speech → Uno Q tutor → tool calls → text-to-motion → SONIC on the G1, with the professor's 3D face lip-syncing the narration |
+| **How the LLM and LoRA work** | 3:02 | Codrin's own recording | Inside the tutor: tokens, the 16-block hybrid stack, attention (Q, K, V, softmax, causal mask, 32 heads), next-token sampling and tool-call tokens, then LoRA (W + BA, rank 32), training data, merging and 4-bit export |
 
-The linked GIFs are silent fast-forward previews (6× speed). The full films with sound (`*.mp4`, including earlier cuts) are kept on the project laptop and are not in git; render them with the commands below.
+The rendered films (`*.mp4`, including earlier cuts) are kept on the project laptop and are not published here. This folder holds the code that makes them; render them with the commands below.
 
 ## `explainer/`: the system film
 

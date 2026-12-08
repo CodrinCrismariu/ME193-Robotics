@@ -12,11 +12,7 @@ A screen recording of the live page, shortened to 46 s; the captions are what wa
 |---|---|---|
 | ![wave](docs/media/wave.png) | ![bow](docs/media/bow.png) | ![pid](docs/media/pid.png) |
 
-Two explainer films go deeper (fast-forward previews below; see [films/](films/README.md)):
-
-| Chris's Retirement Plan: the whole system | How the LLM and LoRA work: inside the tutor |
-|---|---|
-| ![Chris's Retirement Plan film, fast-forward](films/explainer/Chris_Retirement_Plan.gif) | ![How the LLM and LoRA work film, fast-forward](films/llm_lora/LLM_and_LoRA.gif) |
+Two narrated explainer films (the whole system, and how the LLM and LoRA work) were made from the code in [films/](films/README.md).
 
 ---
 
@@ -72,7 +68,7 @@ Useful options: `--no-board-io` (no MQTT/LED relay), `--scripted` (canned replie
 
 | Piece | How | Details |
 |---|---|---|
-| **Tutor LLM** | Liquid AI's LFM2.5-1.2B-Instruct, LoRA-fine-tuned (rank 32) on 1,216 question → reply examples written by a Qwen3-32B teacher in the professor's style (from his own writing, which stays private). Merged, quantized to 4 bits (Q4_0) and served on the UNO Q by llama.cpp. | [cluster/llm](cluster/llm/README.md) · [film](films/llm_lora/LLM_and_LoRA.gif) |
+| **Tutor LLM** | Liquid AI's LFM2.5-1.2B-Instruct, LoRA-fine-tuned (rank 32) on 1,216 question → reply examples written by a Qwen3-32B teacher in the professor's style (from his own writing, which stays private). Merged, quantized to 4 bits (Q4_0) and served on the UNO Q by llama.cpp. | [cluster/llm](cluster/llm/README.md) |
 | **Voice** | Qwen3-TTS (big, GPU) cloned the professor's voice to make hundreds of training clips; Pocket TTS (small, CPU) was fine-tuned on them so it runs live on the laptop. | [docs/voice](docs/voice/README.md) |
 | **Face** | Blender Studio's Vincent character, edited into the professor; 9 mouth shapes + blink baked into one `glb`; lip sync from audio; gaze from a camera face detector. | [docs/face](docs/face/README.md) |
 | **Actions** | NVIDIA Kimodo generated teacher motions for 46 body-level prompts × 24 samples; takes SONIC couldn't track were thrown out, leaving 2,972 training examples; a small diffusion model learned them from casual phrasings ("take a bow"). | [docs/motion](docs/motion/README.md) |
