@@ -50,4 +50,4 @@ The App Lab Python entry point is [`head_display/bridge_main.py`](../head_displa
 python -m head_display.package        # writes the instructor bundle (head_display/, shared modules, sketch, units)
 ```
 
-The bundle keeps the repository's relative paths (`head_display/…`, `mqtt_service.py`, `clay_portrait/bind_acoustics.py`, …) because the board imports them by those names. That is why those modules stay at the repository root.
+The bundle keeps the repository's relative paths (`head_display/…`, `head_display/mqtt_service.py`, `character/clay_portrait/bind_acoustics.py`, …) because the board imports them by those names.

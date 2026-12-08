@@ -24,9 +24,9 @@ from scipy.signal import find_peaks
 from scipy.spatial.transform import Rotation
 
 from professor_action.bow_recovery import WRIST_LIMIT, recovery_keys, relaxed_bow_requested, shorten_recovery
-from reference_track import to_control_rate
-from sonic import ASSETS,FPS,G1Simulation,REST,body_metrics,session
-from sonic_reference import JOINT_ORDER, reference_inputs
+from motion.reference_track import to_control_rate
+from motion.sonic import ASSETS,FPS,G1Simulation,REST,body_metrics,session
+from motion.sonic_reference import JOINT_ORDER, reference_inputs
 
 
 class Spool:

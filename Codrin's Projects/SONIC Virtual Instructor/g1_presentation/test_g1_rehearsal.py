@@ -14,7 +14,7 @@ from professor_action.g1_feedback_plant import G1FeedbackPlant, RATE_CHECK_INTER
 from professor_action.rehearsal_session import ClassroomMotors
 from professor_action.sim_scene import PACKET
 from professor_action.g1_wire import G1Wire, new_command, open_dds
-from sonic import FPS, KD, KP, REST
+from motion.sonic import FPS, KD, KP, REST
 from professor_action.kimodo_bridge import Simulation
 from professor_action.g1_dds_simulator import (
     FastCRC, JOINT_COUNT, MODE_MACHINE, MAX_PHYSICS_STEPS_PER_CYCLE, PERIOD, Plant, new_state,

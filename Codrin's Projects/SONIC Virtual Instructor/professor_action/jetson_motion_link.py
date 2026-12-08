@@ -8,7 +8,7 @@ from scipy.spatial.transform import Rotation
 import zmq
 
 from head_display.motion import v4_packet
-from sonic import REST
+from motion.sonic import REST
 
 TOPIC=b"g1_debug"
 FRESH_SECONDS=.20

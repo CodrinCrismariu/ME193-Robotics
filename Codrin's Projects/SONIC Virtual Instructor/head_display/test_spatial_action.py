@@ -6,7 +6,7 @@ from unittest.mock import Mock
 import numpy as np
 
 from head_display.spatial_action import SpatialAction
-from sonic_reference import JOINT_ORDER, ReferenceStream
+from motion.sonic_reference import JOINT_ORDER, ReferenceStream
 
 
 class EchoEncoder:

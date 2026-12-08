@@ -15,7 +15,7 @@ from head_display.phrases import cached_layout, slice_take, speakable, voice_gro
 from head_display.playback_cancel import cancel_owned
 from head_display.streaming import Turn
 from head_display.tutor import GeneralTutor, general_question
-from course_intent import CourseIntent
+from language.course_intent import CourseIntent
 
 
 class StreamingTests(unittest.TestCase):

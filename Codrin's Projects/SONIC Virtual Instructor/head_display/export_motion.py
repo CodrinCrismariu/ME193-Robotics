@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
-from action_diffusion import ActionDiffusion
-from cospeech import SpeechMotion
+from motion.action_diffusion import ActionDiffusion
+from motion.cospeech import SpeechMotion
 
 
 class Stage(nn.Module):

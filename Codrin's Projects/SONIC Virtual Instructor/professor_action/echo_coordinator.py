@@ -11,7 +11,7 @@ from urllib.request import Request,urlopen
 import numpy as np
 
 from professor_action.human_cospeech import HumanCoSpeech, body_reference
-from sonic import REST
+from motion.sonic import REST
 
 
 class EchoCoSpeech:

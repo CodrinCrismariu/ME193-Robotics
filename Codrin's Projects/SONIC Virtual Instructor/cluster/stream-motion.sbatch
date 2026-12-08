@@ -15,5 +15,5 @@ source "$course_env/bin/activate"
 export PYTHONUNBUFFERED=1
 dataset="${INSTRUCTOR_COSPEECH_DATA:-data/cospeech.npz}"
 if [ ! -f "$dataset" ] && [ -f ../data/cospeech.npz ]; then dataset=../data/cospeech.npz; fi
-python train_block_motion.py --dataset "$dataset" --output checkpoints/block-motion.pt
+python -m training.train_block_motion --dataset "$dataset" --output checkpoints/block-motion.pt
 

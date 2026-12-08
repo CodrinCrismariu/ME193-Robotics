@@ -14,9 +14,9 @@ import soundfile as sf
 
 from head_display.block_runtime import BLOCK, RATE, BlockPolicy
 from head_display.speech_activity import samples_mask
-from sonic import REST
-from sonic_reference import JOINT_ORDER
-from speech_features import Meaning, acoustic, estimate_words
+from motion.sonic import REST
+from motion.sonic_reference import JOINT_ORDER
+from motion.speech_features import Meaning, acoustic, estimate_words
 
 FPS=50
 JOIN_TICKS=27

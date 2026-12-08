@@ -8,7 +8,7 @@ import time
 import mujoco
 import numpy as np
 import zmq
-from sonic import ASSETS, session, summarize, G1Simulation
+from motion.sonic import ASSETS, session, summarize, G1Simulation
 
 
 def capture(endpoint, output, timeout, stop_file=None):

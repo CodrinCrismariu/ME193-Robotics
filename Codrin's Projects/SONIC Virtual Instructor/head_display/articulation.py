@@ -4,8 +4,8 @@ from functools import lru_cache
 import numpy as np
 import soundfile as sf
 
-from clay_portrait.bind_acoustics import AcousticTake
-from human_base.mouth_profile import PROFILE, articulation, targets
+from character.clay_portrait.bind_acoustics import AcousticTake
+from character.human_base.mouth_profile import PROFILE, articulation, targets
 
 
 @lru_cache(maxsize=6)
@@ -19,7 +19,7 @@ def acoustic_take(wave):
 
 
 def aligned_spoken_words(wave):
-    from clay_portrait.bind_acoustics import transcript
+    from character.clay_portrait.bind_acoustics import transcript
     tags,_=transcript(Path(wave))
     spans={}
     for event in acoustic_take(wave).events:

@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import build_opener, ProxyHandler, Request
 from uuid import uuid4
 
-from mqtt_service import DEFAULT_BROKER, Service, envelope, matrix_text
+from head_display.mqtt_service import DEFAULT_BROKER, Service, envelope, matrix_text
 
 
 DIRECT = build_opener(ProxyHandler({}))

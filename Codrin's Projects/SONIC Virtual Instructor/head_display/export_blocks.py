@@ -2,15 +2,15 @@
 from pathlib import Path
 import numpy as np
 import torch
-from block_motion import BlockMotion,PAST,BLOCK,CHANNELS,FEATURES
+from motion.block_motion import BlockMotion,PAST,BLOCK,CHANNELS,FEATURES
 from head_display.export_motion import Stage
 
 
 def export_quiet_encoder(out, joints=17):
     # Fold stationary reference velocities and the upright root
     # orientation into the pretrained G1 encoder's first affine layer.
-    from prepare_motion import BatchEncoder
-    from sonic import REST,g1_observations
+    from training.prepare_motion import BatchEncoder
+    from motion.sonic import REST,g1_observations
     encoder=BatchEncoder()
     def inputs(upper):
         q=REST.copy()

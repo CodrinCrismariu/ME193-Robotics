@@ -280,7 +280,7 @@ class Turn:
 def motion_version(root):
     h=hashlib.sha256(b"sonic-co-speech-v1")
     files=["assets/edge-motion/speech-cond.onnx","assets/edge-motion/speech-velocity.onnx",
-                 "assets/edge-motion/scales.npz","assets/semantics/model.onnx","speech_features.py",
+                 "assets/edge-motion/scales.npz","assets/semantics/model.onnx","motion/speech_features.py",
                  "head_display/motion.py"]
     if (root/"assets/edge-motion/block-cond.onnx").exists():
         files+=["assets/edge-motion/"+x for x in ("block-cond.onnx","block-velocity.onnx","block-scales.npz")]
@@ -337,7 +337,7 @@ def store_motion(root, folder, cache):
 
 
 def decode_word_vectors(record, count, encoder):
-    from speech_features import SEMANTIC
+    from motion.speech_features import SEMANTIC
 
     if not isinstance(record, dict) or record.get("encoder") != encoder:
         return None
@@ -356,7 +356,7 @@ def decode_word_vectors(record, count, encoder):
 
 
 def display_word_vectors(record, text, encoder):
-    from speech_features import estimate_words
+    from motion.speech_features import estimate_words
 
     return decode_word_vectors(record, len(estimate_words(text, .32)), encoder)
 
@@ -402,7 +402,7 @@ def prepare(app,turn,plan,voice,general=False,tutor=None,fresh=False,*,prepared=
     if continuous:
         from head_display.listening_control import standing_reference
         from head_display.trajectory_playback import action_embedding, motion_part
-        from speech_features import Meaning
+        from motion.speech_features import Meaning
         meaning = app.trajectory_meaning
         if meaning is None:
             app.trajectory_meaning = meaning = Meaning(threads=1)

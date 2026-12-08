@@ -21,7 +21,7 @@ from head_display.speech_activity import cue_time
 from head_display.streaming import Turn
 from head_display.tutor_tools import spoken_request
 from head_display.voice import make_voice,synthesize_with_words
-from mqtt_service import envelope,matrix_text
+from head_display.mqtt_service import envelope,matrix_text
 
 
 class Bridge:

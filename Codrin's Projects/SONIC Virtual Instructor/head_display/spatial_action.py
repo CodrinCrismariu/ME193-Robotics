@@ -3,7 +3,7 @@ from time import perf_counter
 
 import numpy as np
 
-from sonic_reference import ReferenceStream
+from motion.sonic_reference import ReferenceStream
 
 
 class SpatialAction:

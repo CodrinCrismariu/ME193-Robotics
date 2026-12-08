@@ -30,7 +30,7 @@ def test_voice_filter_preserves_the_sample_clock_and_matches_rms():
 
 
 def test_semantics_match_per_channel_at_word_centers_and_pauses():
-    from speech_features import interpolate_semantics
+    from motion.speech_features import interpolate_semantics
 
     centers = np.array([.1, .3, .3, .61, .8])
     times = np.r_[[-.5, .12, .4, .95], centers]

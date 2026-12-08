@@ -18,7 +18,7 @@ import numpy as np
 from scipy.signal import find_peaks
 
 from professor_action.kimodo_bridge import Reference, assemble, assess
-from sonic import ASSETS, FPS, G1Simulation, REST, body_metrics, rollout, session
+from motion.sonic import ASSETS, FPS, G1Simulation, REST, body_metrics, rollout, session
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "runs/uno-face/build/edge-motion"

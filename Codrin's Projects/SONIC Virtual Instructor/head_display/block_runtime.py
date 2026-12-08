@@ -4,7 +4,7 @@ import numpy as np
 import onnxruntime as ort
 import soundfile as sf
 from head_display.speech_activity import samples_mask
-from speech_features import acoustic, estimate_words, interpolate_semantics,word_timing
+from motion.speech_features import acoustic, estimate_words, interpolate_semantics,word_timing
 
 BLOCK,PAST,CHANNELS=4,8,81
 RATE=12.5

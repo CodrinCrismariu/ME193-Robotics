@@ -42,14 +42,14 @@ def body_reference(qpos, hz, wav, limits, model, anchor):
 class ArmPhrasing:
     """Condition the learned paired-arm decoder on the playing words and audio."""
     def __init__(self, path):
-        from hand_participation import Participation
-        from speech_features import Meaning
+        from motion.hand_participation import Participation
+        from motion.speech_features import Meaning
 
         self.policy = Participation(path)
         self.meaning = Meaning(threads=1)
 
     def apply(self, track, wav, words, limits):
-        from speech_features import RATE, acoustic
+        from motion.speech_features import RATE, acoustic
 
         pcm, rate = read_speech(wav)
         words = checked_words(words, track.seconds)
@@ -107,8 +107,8 @@ class HumanCoSpeech:
                 raise ValueError("The SemTalk reference checksum changed")
             with np.load(path,allow_pickle=False) as data:
                 return data["qpos"],float(data["fps"])
-        from semtalk_motion import Performance
-        from whole_body import WholeBodyRetarget
+        from motion.semtalk_motion import Performance
+        from motion.whole_body import WholeBodyRetarget
 
         if self.performance is None:
             self.performance=Performance()

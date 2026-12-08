@@ -23,7 +23,7 @@ from professor_action.kimodo_board_demo import (
     STACK_QUESTIONS, WINDOWLESS, connect_board, isolate_board, turns, wait_ready,
 )
 from professor_action.kimodo_bridge import Simulation, Spool, handler
-from mqtt_service import DEFAULT_BROKER
+from head_display.mqtt_service import DEFAULT_BROKER
 
 
 class SlurmSpool(Spool):

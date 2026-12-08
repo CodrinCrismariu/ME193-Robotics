@@ -18,7 +18,7 @@ It then removes the noise in a few steps. At every step a neural network looks a
 ("Bow") and estimates what the clean motion should be. The sampler moves the clip part of the way toward that
 estimate. After 8 steps the noise has become a motion that fits the text. A different starting noise gives a
 different bow, so the model can produce many variations of one request.
-([`action_diffusion_v2.py`](../../action_diffusion_v2.py), [`head_display/action_v2.py`](../../head_display/action_v2.py))
+([`motion/action_diffusion_v2.py`](../../motion/action_diffusion_v2.py), [`head_display/action_v2.py`](../../head_display/action_v2.py))
 
 **Generate several candidates and keep the best one.** A generated motion can look like the request and still be
 weak: a wave with tiny sweeps, or a clap where the hands never meet. Sampling is cheap, so the laptop generates
@@ -34,7 +34,7 @@ them into a 64-number token. Its **decoder** reads that token plus the last 10 t
 outputs joint targets. A PD loop turns those targets into torques in MuJoCo. Because only the controller's
 torques move the robot, the motion stays physically consistent. If the robot can't follow a reference, it lags
 or loses balance, and the checks catch that.
-([`sonic.py`](../../sonic.py), [`sonic_reference.py`](../../sonic_reference.py);
+([`motion/sonic.py`](../../motion/sonic.py), [`motion/sonic_reference.py`](../../motion/sonic_reference.py);
 observation layout follows NVIDIA's published [GEAR-SONIC G1 demo](https://nvlabs.github.io/GEAR-SONIC/js/policy.js))
 
 ---
@@ -158,9 +158,9 @@ in selection. If the check flags a problem, `live_turn` cancels the action with 
 3. runs the SONIC encoder → 64-number token, then the decoder (token + 10 ticks of measured history: gyro,
    joints, velocities, previous action, gravity) → joint targets around `REST`;
 4. applies PD torques (`KP`, `KD`, clipped to per-joint limits) for `1/(50·dt)` MuJoCo substeps
-   (`G1Simulation.step` in [`sonic.py`](../../sonic.py)).
+   (`G1Simulation.step` in [`motion/sonic.py`](../../motion/sonic.py)).
 
-[`reference_track.py`](../../reference_track.py) is the offline version of the same idea: it warms the
+[`motion/reference_track.py`](../../motion/reference_track.py) is the offline version of the same idea: it warms the
 controller into the first pose over 55 ticks, then tracks a whole clip.
 
 ### 3.6 Timing with speech: sequential vs "while"
@@ -193,7 +193,7 @@ gestures from the speech audio and the meaning of the words. It produces short b
 gestures follow the voice.
 
 **How** ([`professor_action/hybrid_motion.py`](../../professor_action/hybrid_motion.py) `CoSpeech`,
-[`head_display/block_runtime.py`](../../head_display/block_runtime.py), [`block_motion.py`](../../block_motion.py)):
+[`head_display/block_runtime.py`](../../head_display/block_runtime.py), [`motion/block_motion.py`](../../motion/block_motion.py)):
 
 - Input features at 12.5 Hz: word-meaning features over the timed words (`speech_features.Meaning`) plus acoustic
   features of the 16 kHz audio. Features are zeroed where no voice is audible.
@@ -284,7 +284,7 @@ Accepted / generated takes per demo family (`data/action-v2.report.json`): bow 9
 (`data/action-v2.npz`) holds **2,972 examples** over **198 captions**, each stored as 50 SONIC tokens
 (64-d) *and* as 100 kinematic frames (35-d).
 
-### 6.2 Action diffusion v2 ([`train_action_v2.py`](../../train_action_v2.py), [`cluster/action-v2.sbatch`](../../cluster/action-v2.sbatch))
+### 6.2 Action diffusion v2 ([`training/train_action_v2.py`](../../training/train_action_v2.py), [`cluster/action-v2.sbatch`](../../cluster/action-v2.sbatch))
 
 - **Network.** A 6-layer transformer, width 256, 8 heads, over the 100 frames. Text and diffusion time are
   injected via FiLM (a learned per-layer scale and shift). About 5.09 M parameters (counted from
@@ -324,7 +324,7 @@ Checkpoint configs (read from the `.pt` files; "step" = step of best validation 
 Validation losses are not comparable across targets and prediction types. The `--diff-weight` used for `v2mvd`
 is not recorded in the checkpoint (**unverified**).
 
-### 6.3 Co-speech block model ([`train_block_motion.py`](../../train_block_motion.py), [`cluster/stream-motion.sbatch`](../../cluster/stream-motion.sbatch))
+### 6.3 Co-speech block model ([`training/train_block_motion.py`](../../training/train_block_motion.py), [`cluster/stream-motion.sbatch`](../../cluster/stream-motion.sbatch))
 
 Trained on prepared, speaker-split [BEAT2](https://pantomatrix.github.io/EMAGE/) talking-motion retargets
 (`data/cospeech.npz`). The training windows over-sample the moments that matter for a live speaker: speech
@@ -405,8 +405,8 @@ flags for step 3 (`--steps 30000`, `--diff-weight`), are inferred from the bundl
 
 | File | Role |
 |---|---|
-| [`action_diffusion_v2.py`](../../action_diffusion_v2.py) | Action diffusion v2 network (PyTorch), noise schedule, v-prediction, sampler |
-| [`train_action_v2.py`](../../train_action_v2.py) | Training loop and ONNX export |
+| [`motion/action_diffusion_v2.py`](../../motion/action_diffusion_v2.py) | Action diffusion v2 network (PyTorch), noise schedule, v-prediction, sampler |
+| [`training/train_action_v2.py`](../../training/train_action_v2.py) | Training loop and ONNX export |
 | [`head_display/action_v2.py`](../../head_display/action_v2.py) | Laptop ONNX runtime: caption → N candidate motions |
 | [`head_display/action_text.py`](../../head_display/action_text.py) | MiniLM caption embedding (shared by training data and runtime) |
 | [`head_display/motion_features.py`](../../head_display/motion_features.py) | 35-channel kinematic frame ↔ G1 `qpos` |
@@ -414,12 +414,12 @@ flags for step 3 (`--steps 30000`, `--diff-weight`), are inferred from the bundl
 | [`professor_action/action_bench.py`](../../professor_action/action_bench.py) | Geometric action tests (`judge`), caption sets, benchmark CLI |
 | [`professor_action/wave_demo.py`](../../professor_action/wave_demo.py) | `LearnedAction` worker process and live settings |
 | [`professor_action/kimodo_bridge.py`](../../professor_action/kimodo_bridge.py) | `assemble` (approach/return/hold), `Simulation` (plans, owners, 50 Hz loop) |
-| [`sonic.py`](../../sonic.py), [`sonic_reference.py`](../../sonic_reference.py) | SONIC encoder/decoder wrappers, PD gains, MuJoCo stepping, reference observation |
-| [`reference_track.py`](../../reference_track.py) | Offline tracking of a whole reference with warm-up |
+| [`motion/sonic.py`](../../motion/sonic.py), [`motion/sonic_reference.py`](../../motion/sonic_reference.py) | SONIC encoder/decoder wrappers, PD gains, MuJoCo stepping, reference observation |
+| [`motion/reference_track.py`](../../motion/reference_track.py) | Offline tracking of a whole reference with warm-up |
 | [`head_display/live_turn.py`](../../head_display/live_turn.py) | Tool-call handling, anchors, sequential vs "while" timing |
 | [`head_display/phrases.py`](../../head_display/phrases.py) | Phrase splitting for the voice; `FLUSH` marker |
 | [`professor_action/hybrid_motion.py`](../../professor_action/hybrid_motion.py) | `CoSpeech`, foot stabilization, quiet-arm mixing, measured-state joins |
-| [`block_motion.py`](../../block_motion.py), [`train_block_motion.py`](../../train_block_motion.py) | Co-speech block diffusion model and training |
+| [`motion/block_motion.py`](../../motion/block_motion.py), [`training/train_block_motion.py`](../../training/train_block_motion.py) | Co-speech block diffusion model and training |
 | [`professor_action/kimodo_teacher.py`](../../professor_action/kimodo_teacher.py) | Kimodo teacher generation and round-1 caption catalogue |
 | [`professor_action/action_captions.py`](../../professor_action/action_captions.py) | Round-2 teacher prompts and spoken aliases |
 | [`professor_action/kimodo_v2_data.py`](../../professor_action/kimodo_v2_data.py) | Physics filter, mirroring, dataset encoding |

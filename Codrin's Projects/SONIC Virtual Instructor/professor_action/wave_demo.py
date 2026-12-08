@@ -33,7 +33,7 @@ from professor_action.display_voice import DisplayVoice
 from professor_action.hybrid_motion import CoSpeech
 from professor_action.kimodo_board_demo import WINDOWLESS, connect_board, http, questions
 from professor_action.kimodo_bridge import Simulation, Spool, handler
-from sonic import ASSETS, ROOT, body_metrics, rollout, session, summarize
+from motion.sonic import ASSETS, ROOT, body_metrics, rollout, session, summarize
 
 
 UNO_TUTOR_PORT = 18487

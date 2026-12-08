@@ -28,8 +28,8 @@ from head_display.record_simulation import (
     portrait_server, sample_audio, studio_lighting,
 )
 from head_display.token_runtime import TokenPolicy
-from sonic import ASSETS, FPS as CONTROL_RATE, G1Simulation, session, summarize
-from speech_features import Meaning
+from motion.sonic import ASSETS, FPS as CONTROL_RATE, G1Simulation, session, summarize
+from motion.speech_features import Meaning
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATION = ROOT / "runs/professor-action/final-validation"

@@ -18,8 +18,10 @@ Every file keeps its original relative path under `archive/`. For example `actio
 
 ## The one live dependency
 
-`mqtt_service.py serve --role worker` (the old workstation worker that renders a film per MQTT request) imports `demo` and `engine` from here. `mqtt_service.legacy_path()` adds `archive/` to `sys.path` just for that role and for `simulate()`. The live demo and the board use other roles and do not touch it.
+`head_display/mqtt_service.py serve --role worker` (the old workstation worker that renders a film per MQTT request) imports `demo` and `engine` from here. `legacy_path()` in `head_display/mqtt_service.py` adds `archive/` to `sys.path` just for that role and for `simulate()`. The live demo and the board use other roles and do not touch it.
 
 ## Known loose ends
 
-A few legacy files inside the face folders that stayed whole (`clay_portrait/`, `human_base/`, `stylized/`, `likeness/`, `external_likeness/`) import modules that are now here. They are not used by the live system; run them with `archive` on `PYTHONPATH` if you need them.
+A few legacy files inside `character/` import modules that are now here. They are not used by the live system; run them with `archive` on `PYTHONPATH` if you need them.
+
+Archived code still imports the shared modules by their old top-level names (`import sonic`, `import speech`). Those now live in `motion/`, `voice/`, `language/`, `training/`, `setup/` and `character/`; `mqtt_service.legacy_path()` puts those folders on the path for the worker role.

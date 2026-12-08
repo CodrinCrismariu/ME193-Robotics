@@ -10,7 +10,7 @@ from professor_action.contact_protocol import NEW
 from professor_action.novel_eval import Landmarks
 from professor_action.reach_benchmark import read, simulate
 from head_display.spatial_reach import SpatialReach
-from sonic import REST, session
+from motion.sonic import REST, session
 
 
 class TransferMetric:
@@ -95,7 +95,7 @@ def evaluate(a,metric):
     net=SpatialReach(a.bundle);landmarks=Landmarks();enc,dec=session("model_encoder"),session("model_decoder")
     reference=np.r_[0,0,.789,1,0,0,0,REST]
     flat=np.repeat(REST[None],2,axis=0)
-    from sonic_reference import ReferenceStream
+    from motion.sonic_reference import ReferenceStream
     quiet=ReferenceStream(flat,np.eye(3),enc).token(0,np.eye(3))
     t=np.arange(-60,401)/50.
     base=t,np.repeat(quiet[None],len(t),axis=0),np.stack([reference,reference])

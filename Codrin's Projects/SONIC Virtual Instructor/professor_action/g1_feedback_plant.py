@@ -7,7 +7,7 @@ import time
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from sonic import FPS, G1Decoder, KD, KP, LIMIT, REST
+from motion.sonic import FPS, G1Decoder, KD, KP, LIMIT, REST
 
 
 ENGAGEMENT_SECONDS = .8

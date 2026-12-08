@@ -25,7 +25,7 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 import soundfile as sf
 
-from sonic import ASSETS, rollout, session, summarize
+from motion.sonic import ASSETS, rollout, session, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS, AUDIO_RATE = 25, 48000

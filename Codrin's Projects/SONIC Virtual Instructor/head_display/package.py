@@ -92,8 +92,10 @@ def main():
         target.mkdir(exist_ok=True)
         for name in ("voice.wav","voice.json"):shutil.copyfile(folder/name,target/name)
         (target/"face.json").write_text(json.dumps(timeline(wav,neutral),separators=(",",":")))
-    project = ["edge_language.py","course_intent.py","teaching.py","speech_features.py","mqtt_service.py","sonic_reference.py",
-               "clay_portrait/bind_acoustics.py","human_base/mouth_profile.py","data/tokenizer.json",
+    project = ["language/__init__.py","language/edge_language.py","language/course_intent.py","language/teaching.py",
+               "motion/__init__.py","motion/speech_features.py","motion/sonic_reference.py","head_display/mqtt_service.py",
+               "character/__init__.py","character/clay_portrait/__init__.py","character/clay_portrait/bind_acoustics.py",
+               "character/human_base/__init__.py","character/human_base/mouth_profile.py","data/tokenizer.json",
                "assets/semantics/model.onnx","assets/semantics/tokenizer.json"]
     weights=["edge.npz","teaching-edge.npz","course-intent.npz","portrait-acoustic-face.npz",
              "portrait-cmudict.dict.gz","portrait-phoneme-shapes.npz","vincent-reference-mouth.npz"]
@@ -131,7 +133,7 @@ def main():
             tar.add(SOURCE/name,arcname="laptop/head_display/"+name)
         for name in ("index.html","face.js","professor.glb","speech-input.js","display"):
             tar.add(WEB/name,arcname="laptop/web/"+name)
-        tar.add(ROOT/"Talk to Instructor.cmd",arcname="laptop/Talk to Instructor.cmd")
+        tar.add(ROOT/"board/Talk to Instructor.cmd",arcname="laptop/Talk to Instructor.cmd")
         tar.add(SOURCE/"bridge_main.py",arcname="app-lab/sonic-instructor/python/main.py")
         tar.add(SOURCE/"app.yaml",arcname="app-lab/sonic-instructor/app.yaml")
         tar.add(ROOT/"board/sketch",arcname="app-lab/sonic-instructor/sketch")

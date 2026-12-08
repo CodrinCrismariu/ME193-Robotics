@@ -7,7 +7,7 @@ import pytest
 
 from head_display.remote_tokens import export_state, predict, render
 from head_display.token_runtime import TokenPolicy
-from speech_features import estimate_words
+from motion.speech_features import estimate_words
 
 
 BUNDLE = Path(__file__).resolve().parents[1]/"checkpoints/professor-action/state-native"

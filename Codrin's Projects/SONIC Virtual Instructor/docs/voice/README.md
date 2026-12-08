@@ -275,7 +275,7 @@ just generated, so lips and sound share one clock.
 
 `finalize_audio()` ([`kimodo_turn.py`](../../head_display/kimodo_turn.py)) calls `timeline(voice.wav, calibration.npz)` in
 [`head_display/articulation.py`](../../head_display/articulation.py). That uses `AcousticTake` from
-[`clay_portrait/bind_acoustics.py`](../../clay_portrait/bind_acoustics.py), which aligns the spoken text (`spoken_text` in
+[`character/clay_portrait/bind_acoustics.py`](../../character/clay_portrait/bind_acoustics.py), which aligns the spoken text (`spoken_text` in
 `voice.json`) to the audio at **50 Hz**. It produces mouth-shape weights at **25 fps**, written as `face.json` beside
 `voice.wav`. `aligned_spoken_words()` can also return per-word start/end times; motion uses these to start gestures on
 their word.
@@ -415,7 +415,7 @@ The five questions are spoken in **Codrin's** voice, cloned the same way as the 
 | [`head_display/phrases.py`](../../head_display/phrases.py) | `speakable`, `clauses`, `voice_groups`, `FLUSH` |
 | [`head_display/kimodo_turn.py`](../../head_display/kimodo_turn.py) | `segmented_speech` (live streaming loop), `finalize_audio` |
 | [`head_display/streaming.py`](../../head_display/streaming.py) | `Turn`: ordered, acknowledged phrase playback |
-| [`head_display/articulation.py`](../../head_display/articulation.py), [`clay_portrait/bind_acoustics.py`](../../clay_portrait/bind_acoustics.py) | Audio → mouth timeline / word times |
+| [`head_display/articulation.py`](../../head_display/articulation.py), [`character/clay_portrait/bind_acoustics.py`](../../character/clay_portrait/bind_acoustics.py) | Audio → mouth timeline / word times |
 | [`professor_action/make_fillers.py`](../../professor_action/make_fillers.py) | Generates thinking fillers |
 | [`films/explainer/narrate.py`](../../films/explainer/narrate.py) | Film script; Pocket narration; Qwen job input and take picking |
 | [`films/explainer/qwen_takes.py`](../../films/explainer/qwen_takes.py), [`cluster/film-qwen.sbatch`](../../cluster/film-qwen.sbatch) | Qwen3-TTS 1.7B takes on the GPU |

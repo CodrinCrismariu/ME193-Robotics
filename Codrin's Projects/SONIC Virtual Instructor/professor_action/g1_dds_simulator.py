@@ -22,7 +22,7 @@ from professor_action.g1_wire import (
     FastCRC, JOINT_COUNT, LowCmd_, MODE_PR, PERIOD, STALE_FEEDBACK, dds_scheduling, new_imu, new_state,
     open_dds, wait_until,
 )
-from sonic import ASSETS, REST
+from motion.sonic import ASSETS, REST
 from professor_action.sim_scene import PACKET
 from cyclonedds.pub import DataWriter
 from cyclonedds.sub import DataReader

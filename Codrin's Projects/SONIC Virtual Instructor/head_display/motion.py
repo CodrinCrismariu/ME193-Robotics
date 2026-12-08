@@ -11,7 +11,7 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-from speech_features import Meaning, RATE, acoustic, estimate_words, waveform
+from motion.speech_features import Meaning, RATE, acoustic, estimate_words, waveform
 
 
 def control_rate(sample):

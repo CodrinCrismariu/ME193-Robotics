@@ -19,8 +19,7 @@ if [ ! -s "models/$model" ]; then
 fi
 board_io="$HOME/.local/share/sonic-board-io"
 mkdir -p "$board_io/head_display" "$HOME/.config/systemd/user"
-install -m 600 mqtt_service.py "$board_io/"
-for module in board_io.py tutor.py tutor_tools.py lessons.json; do
+for module in board_io.py mqtt_service.py tutor.py tutor_tools.py lessons.json; do
     install -m 600 "head_display/$module" "$board_io/head_display/"
 done
 touch "$board_io/head_display/__init__.py"

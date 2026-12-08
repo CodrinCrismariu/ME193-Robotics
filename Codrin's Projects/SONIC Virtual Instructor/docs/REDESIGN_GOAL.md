@@ -71,7 +71,7 @@ elbow gestures run at 5-7 deg/tick for ~10 ticks. That is speed, not a discontin
   (not yet a real-mic test). A7: tick p95 20.8 ms, one 122 ms hiccup, no fall (speech-only window).
   Cluster chain (preempt partition, --nice, one GPU at a time): LLM dataset -> LoRA train -> Kimodo v2 takes;
   estimated start ~2026-12-07 23:00. Then: `professor_action.kimodo_v2_data` (physics + judge filter, encode),
-  `train_action_v2.py`, bench with `action_bench --generator v2 --captions heldout --samples 20`.
+  `training/train_action_v2.py`, bench with `action_bench --generator v2 --captions heldout --samples 20`.
 - 2026-12-07: Cluster work ran in parallel on free preempt GPUs (user allowed several). Kimodo v2: round 1 (169
   captions x 8) showed the teacher ignores bare verbs ("Shrug" 0/8) but follows body-level wording ("Lift both palms
   and shrug" 7/8). Round 2 = body-level teacher prompts only (`action_captions.TEACHER`, 46 x 24); the student is

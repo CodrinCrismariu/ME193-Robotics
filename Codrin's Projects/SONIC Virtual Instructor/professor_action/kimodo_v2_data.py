@@ -22,7 +22,7 @@ _state = {}
 
 def _init():
     import mujoco
-    from sonic import ASSETS, session
+    from motion.sonic import ASSETS, session
     model = mujoco.MjModel.from_xml_path(str(ASSETS / "robot/scene.xml"))
     _state.update(model=model, decoder=session("model_decoder"), encoder=session("model_encoder"),
                   limits=model.jnt_range[1:])
@@ -53,7 +53,7 @@ def judge_take(path):
 
 
 def resample(q, fps):
-    from prepare_motion import sampled
+    from training.prepare_motion import sampled
     seconds = (len(q) - 1) / fps
     phase = np.linspace(0, len(q) - 1, FRAMES) if seconds <= 4.0 else np.arange(FRAMES) * fps / 50.
     return sampled(q, np.clip(phase, 0, len(q) - 1))
@@ -113,8 +113,8 @@ def main():
     for family, c in sorted(report.items()):
         print(f"{family:13s} {c['passed']:4d} / {c['takes']}")
 
-    from prepare_motion import BatchEncoder, reflected
-    from sonic import g1_observations
+    from training.prepare_motion import BatchEncoder, reflected
+    from motion.sonic import g1_observations
     from head_display.action_text import CaptionEncoder
     encoder, captions = BatchEncoder(), CaptionEncoder(threads=4)
     sample_frames = np.arange(0, FRAMES, STRIDE)

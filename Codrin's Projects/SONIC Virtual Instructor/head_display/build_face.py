@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from human_base.portable import AXIS, Professor
+from character.human_base.portable import AXIS, Professor
 
 
 class TabletFace(Professor):

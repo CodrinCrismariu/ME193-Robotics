@@ -27,8 +27,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from head_display.record_simulation import AUDIO_RATE,FPS,HEIGHT,PANE,VIEW_HEIGHT,WIDTH,font,portrait_server,sample_audio,studio_lighting
 from professor_action.silence_review import encode_and_check,load_face,portrait,trusted_caption
-from sonic import ASSETS,ROOT
-from mqtt_service import DEFAULT_BROKER
+from motion.sonic import ASSETS,ROOT
+from head_display.mqtt_service import DEFAULT_BROKER
 
 
 DEMO_QUESTIONS = {
@@ -48,8 +48,8 @@ STACK_QUESTIONS = dict(DEMO_QUESTIONS,**{
 PAYLOAD = ("head_display/service.py","head_display/tutor.py","head_display/tutor_tools.py",
            "head_display/kimodo_turn.py","head_display/streaming.py","head_display/speech_activity.py",
            "head_display/phrases.py","head_display/voice.py","head_display/vits_voice.py",
-           "head_display/tutor_preview.py","head_display/playback_cancel.py","mqtt_service.py")
-NATIVE_PAYLOAD = ("speech_features.py","head_display/block_runtime.py","head_display/token_runtime.py",
+           "head_display/tutor_preview.py","head_display/playback_cancel.py","head_display/mqtt_service.py")
+NATIVE_PAYLOAD = ("motion/__init__.py","motion/speech_features.py","head_display/block_runtime.py","head_display/token_runtime.py",
                   "head_display/listening_control.py","head_display/standing-reference.npy","head_display/remote_tokens.py")
 WINDOWLESS = getattr(subprocess,"CREATE_NO_WINDOW",0)
 
@@ -96,7 +96,7 @@ def isolate_board(ssh,identity,name,port,bridge,log,*,segments=False,telemetry_p
         payload=PAYLOAD+NATIVE_PAYLOAD if native else PAYLOAD
         for name_of_file in payload:
             tar.add(ROOT/name_of_file,name_of_file)
-    native_links=('for f in edge_language.py course_intent.py teaching.py clay_portrait data; do '
+    native_links=('for f in language character data; do '
                   'ln -s "$data/$f" "$f"; done && ') if native else ''
     command=(
         f"umask 077 && mkdir -m 700 {path} && cd {path} && tar -mxf - && mkdir turns logs && "
@@ -278,7 +278,7 @@ def turns(base,bridge,scratch,identity,timeout,cases=None,contents=DEMO_QUESTION
     mqtt_receipt=[]
     from threading import Event
     subscribed=Event()
-    from mqtt_service import InstructorMQTT
+    from head_display.mqtt_service import InstructorMQTT
     endpoint=urlparse(broker)
     websocket=endpoint.scheme in ("ws","wss")
     mqtt_client=InstructorMQTT(mqtt.CallbackAPIVersion.VERSION2,transport="websockets" if websocket else "tcp")

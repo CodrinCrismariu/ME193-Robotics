@@ -157,7 +157,7 @@ def main():
             wire = None
             if args.receive_only:
                 from professor_action.g1_wire import G1Wire
-                from sonic import KP, KD
+                from motion.sonic import KP, KD
                 wire = G1Wire(link["address"], KP, KD, receive_only=True)
             sim = Simulation(ClassroomPresets(), folder / "physics", cospeech=cospeech,
                              plant=G1FeedbackPlant(link["address"], wire=wire), preflight=True, mix_speech=False,

@@ -15,7 +15,7 @@ from head_display.record_simulation import (
     AUDIO_RATE, FPS, WIDTH, HEIGHT, PANE, VIEW_HEIGHT, font, portrait_server, sample_audio, studio_lighting,
 )
 from professor_action.silence_review import encode_and_check, load_face, portrait
-from sonic import ASSETS
+from motion.sonic import ASSETS
 
 
 LABELS = {

@@ -7,8 +7,8 @@ import threading
 import mujoco
 import numpy as np
 from head_display.block_runtime import BLOCK,BlockPolicy
-from sonic import body_metrics,rollout,session,summarize
-from speech_features import Meaning
+from motion.sonic import body_metrics,rollout,session,summarize
+from motion.speech_features import Meaning
 
 
 def evaluate(folder,turns,output):

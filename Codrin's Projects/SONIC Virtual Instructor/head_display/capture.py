@@ -9,8 +9,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from human_base.portable_capture import array, coords, topology
-from human_base.vincent_lips import VincentLips
+from character.human_base.portable_capture import array, coords, topology
+from character.human_base.vincent_lips import VincentLips
 
 
 def geometry(obj, graph, with_topology=False):

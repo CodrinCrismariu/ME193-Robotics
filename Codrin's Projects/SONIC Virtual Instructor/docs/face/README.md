@@ -17,11 +17,11 @@ This page covers the live system. It also points out older experiments that are 
 ```mermaid
 flowchart LR
   subgraph Offline["Offline, once (modeling workstation)"]
-    V["Vincent character<br/>(Blender Studio, CC BY 4.0)<br/>edited in human_base/"] --> NB["Vincent-professor-neutral.blend"]
+    V["Vincent character<br/>(Blender Studio, CC BY 4.0)<br/>edited in character/human_base/"] --> NB["Vincent-professor-neutral.blend"]
     NB -->|"Blender: head_display/capture.py<br/>pokes each mouth control"| CAP["runs/uno-face/build/capture/<br/>native.npz + calibration.npz"]
     CAP -->|"head_display/build_face.py<br/>(human_base/portable.py)"| GLB["professor.glb<br/>9 mouth morphs + Blink"]
-    BEAT2["BEAT2 speech + facial capture"] -->|"clay_portrait/bind_train_acoustics.py"| AC["portrait-acoustic-face.npz"]
-    VID["consented speaker video"] -->|"human_base/measure_speaker.py<br/>human_base/fit_speaker.py"| MP["vincent-reference-mouth.npz"]
+    BEAT2["BEAT2 speech + facial capture"] -->|"character/clay_portrait/bind_train_acoustics.py"| AC["portrait-acoustic-face.npz"]
+    VID["consented speaker video"] -->|"character/human_base/measure_speaker.py<br/>character/human_base/fit_speaker.py"| MP["vincent-reference-mouth.npz"]
   end
   subgraph PerPhrase["Per spoken phrase (Uno Q or laptop)"]
     WAV["voice.wav + voice.json"] --> T["head_display/articulation.py<br/>timeline()"]
@@ -54,11 +54,11 @@ flowchart LR
 | [`head_display/index.html`](../../head_display/index.html) | The page shell (canvas, buttons). |
 | [`head_display/package.py`](../../head_display/package.py) | `build_face_player()` bundles the JS with esbuild into `runs/uno-face/web/`. `main()` builds the full Uno Q tarball. |
 | [`head_display/articulation.py`](../../head_display/articulation.py) | `timeline(wav, calibration)` turns audio into the `face.json` track. |
-| [`clay_portrait/bind_acoustics.py`](../../clay_portrait/bind_acoustics.py) | Acoustic model: audio, then phonemes and mouth channels at 50 Hz. |
-| [`human_base/mouth_profile.py`](../../human_base/mouth_profile.py) | Speaker-specific readout: phoneme/acoustic features, then 7 mouth measurements plus contact and teeth terms. |
+| [`character/clay_portrait/bind_acoustics.py`](../../character/clay_portrait/bind_acoustics.py) | Acoustic model: audio, then phonemes and mouth channels at 50 Hz. |
+| [`character/human_base/mouth_profile.py`](../../character/human_base/mouth_profile.py) | Speaker-specific readout: phoneme/acoustic features, then 7 mouth measurements plus contact and teeth terms. |
 | [`head_display/capture.py`](../../head_display/capture.py) | Blender script: samples the face's mouth controls and eyelids into `native.npz` and `calibration.npz`. |
 | [`head_display/build_face.py`](../../head_display/build_face.py) | Writes the face-only `professor.glb` with the sampled morph targets. |
-| [`human_base/portable.py`](../../human_base/portable.py), [`portable_capture.py`](../../human_base/portable_capture.py), [`vincent_lips.py`](../../human_base/vincent_lips.py) | Helpers used by the two scripts above. These are the GLB writer, the Blender mesh capture and the mouth-rig solver. |
+| [`character/human_base/portable.py`](../../character/human_base/portable.py), [`portable_capture.py`](../../character/human_base/portable_capture.py), [`vincent_lips.py`](../../character/human_base/vincent_lips.py) | Helpers used by the two scripts above. These are the GLB writer, the Blender mesh capture and the mouth-rig solver. |
 | [`films/explainer/face_frames.py`](../../films/explainer/face_frames.py) | Renders the same face lip-syncing the explainer film's narration. |
 | [`g1_presentation/ios/`](../../g1_presentation/ios/README.md) | Native iPhone client that renders the same GLB with SceneKit. |
 | [`professor_action/live_page.html`](../../professor_action/live_page.html) | Walk-up demo page. It embeds the face as an iframe: `/talk?welcome=off&playback=prepared&wake=chris`. |
@@ -105,14 +105,14 @@ The draw loop in `face.js` runs on `requestAnimationFrame` but skips frames clos
 
 ### 3.3 How the GLB was produced (asset pipeline)
 
-**Intuition.** The professor's face is an edited version of a professionally rigged Blender character, Blender Studio's **Vincent** ([source](https://studio.blender.org/characters/vincent/v1/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Its full rig is far too heavy for a browser: [human_base/README.md](../../human_base/README.md) reports 2,263 bones and 57 shape-key blocks. The pipeline therefore measures the rig once and keeps only what speech needs. Each mouth control is moved by a small step, and the resulting change in the face surface is saved. That set of surface changes is the morph targets.
+**Intuition.** The professor's face is an edited version of a professionally rigged Blender character, Blender Studio's **Vincent** ([source](https://studio.blender.org/characters/vincent/v1/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Its full rig is far too heavy for a browser: [character/human_base/README.md](../../character/human_base/README.md) reports 2,263 bones and 57 shape-key blocks. The pipeline therefore measures the rig once and keeps only what speech needs. Each mouth control is moved by a small step, and the resulting change in the face surface is saved. That set of surface changes is the morph targets.
 
 **How.**
 
-1. **Sculpt / likeness edit** ([`human_base/`](../../human_base/README.md), e.g. `sculpt_vincent.py`, `paint.py`, `materials.py`). The work happens on Vincent's own mesh, guided by the clay artwork. The result is `runs/phrasing-review/human-base/Vincent-professor-neutral.blend`.
+1. **Sculpt / likeness edit** ([`character/human_base/`](../../character/human_base/README.md), e.g. `sculpt_vincent.py`, `paint.py`, `materials.py`). The work happens on Vincent's own mesh, guided by the clay artwork. The result is `runs/phrasing-review/human-base/Vincent-professor-neutral.blend`.
 2. **Capture** ([`head_display/capture.py`](../../head_display/capture.py), runs inside Blender):
    - It evaluates the head, hair and both eyeballs (subdivision level 1) and saves their geometry.
-   - It builds `VincentLips` ([`human_base/vincent_lips.py`](../../human_base/vincent_lips.py)). This drives **9 controls**: jaw rotation plus 8 lip/corner/chin bone groups. It also measures 9 lip and chin landmark distances and records the rig's **response matrix**, i.e. how each landmark moves per unit of each control.
+   - It builds `VincentLips` ([`character/human_base/vincent_lips.py`](../../character/human_base/vincent_lips.py)). This drives **9 controls**: jaw rotation plus 8 lip/corner/chin bone groups. It also measures 9 lip and chin landmark distances and records the rig's **response matrix**, i.e. how each landmark moves per unit of each control.
    - For each control, it applies a step (jaw 0.13, others 0.006) and stores the surface change in `native.npz`. The jaw uses a one-sided difference and the others use a symmetric difference.
    - It moves the donor rig's upper and lower eyelid controls to close the eyes and stores 0.72× that change as the **Blink** target. A comment notes that the lids meet at this blend.
    - It writes `calibration.npz` (rest landmarks, response matrix, step scales, chin limits). The lip-sync code reuses this file.
@@ -160,19 +160,19 @@ All of this runs inside `timeline(wave, calibration)` in [`articulation.py`](../
 
 **Step 2: Which phoneme is it?** (`forward_frames`, `phonetics`)
 - A small two-layer network reads each frame plus neighbours at offsets −4, −2, −1, 0, +1, +2, +4 frames (±80 ms). It outputs probabilities over **41 phones**: the CMU dictionary's ARPAbet set plus `SIL` (silence) and `SPN` (unknown word). This was checked by loading the checkpoint's `phones` array.
-- The spoken text is known from `voice.json` (`spoken_text`). Each word is looked up in the CMU pronouncing dictionary (`portrait-cmudict.dict.gz`, licence in [`clay_portrait/CMUdict-LICENSE.txt`](../../clay_portrait/CMUdict-LICENSE.txt)). Simple suffix rules cover missing words (-er, -ing, -ed, -s).
+- The spoken text is known from `voice.json` (`spoken_text`). Each word is looked up in the CMU pronouncing dictionary (`portrait-cmudict.dict.gz`, licence in [`character/clay_portrait/CMUdict-LICENSE.txt`](../../character/clay_portrait/CMUdict-LICENSE.txt)). Simple suffix rules cover missing words (-er, -ing, -ed, -s).
 - **Forced alignment** (`align_phone_frames`) is a Viterbi pass. It slides the known phone sequence across the frames, left to right, and finds the most probable start and end time for each phone. If word time spans exist, they act as soft anchors. The result is a list of events such as `{phone: "M", word: "imagine", start: 1.22, end: 1.30}`.
 
 **Step 3: Generic mouth channels** (`AcousticTake`)
-- A second head on the same network predicts 27 mouth-related channels (indices 22–48 of a 51-channel facial capture). It is trained on the BEAT2 dataset ([`bind_train_acoustics.py`](../../clay_portrait/bind_train_acoustics.py) docstring; [BEAT2/EMAGE](https://github.com/PantoMatrix/PantoMatrix)). Its input is the network's hidden features plus the aligned phones 60 ms before, at and after each frame.
+- A second head on the same network predicts 27 mouth-related channels (indices 22–48 of a 51-channel facial capture). It is trained on the BEAT2 dataset ([`bind_train_acoustics.py`](../../character/clay_portrait/bind_train_acoustics.py) docstring; [BEAT2/EMAGE](https://github.com/PantoMatrix/PantoMatrix)). Its input is the network's hidden features plus the aligned phones 60 ms before, at and after each frame.
 - Three hand-built signals are added:
   - **seal**: a smooth 0→1 bump for lip closure during `B/P/M` (and longer silences).
   - **dental**: the probability of `F/V`.
-  - **geometry**: per-phoneme average lip shapes from [`bind_phone_shape.py`](../../clay_portrait/bind_phone_shape.py) (`portrait-phoneme-shapes.npz`), played through each phone's duration.
+  - **geometry**: per-phoneme average lip shapes from [`bind_phone_shape.py`](../../character/clay_portrait/bind_phone_shape.py) (`portrait-phoneme-shapes.npz`), played through each phone's duration.
 
-**Step 4: This speaker's mouth** ([`human_base/mouth_profile.py`](../../human_base/mouth_profile.py))
+**Step 4: This speaker's mouth** ([`character/human_base/mouth_profile.py`](../../character/human_base/mouth_profile.py))
 - **Identity check first.** `targets()` only runs if `voice.json`'s `reference_sha256` matches the profile's registered voice reference. It also checks `output_sha256` against the WAV when that field is present. Otherwise `timeline()` raises *"The voice metadata does not match…"*. The exception is `dubbed=True`, which `streaming.py` uses for a selected stock voice.
-- A **linear readout** (531 input features → 7 outputs) predicts the measurements listed in the checkpoint's `dimensions` array: `opening, width, centre_below_corners, forward, chin_below_nose, left_half_opening, right_half_opening`. It was fitted from mouth landmarks that MediaPipe measured on a consented speaker video ([`measure_speaker.py`](../../human_base/measure_speaker.py), [`fit_speaker.py`](../../human_base/fit_speaker.py)). The checkpoint stores `training_end_s = 9.2` and `validation_start_s = 9.48`. [human_base/README.md](../../human_base/README.md) describes this as 276 frames of the recorded interview.
+- A **linear readout** (531 input features → 7 outputs) predicts the measurements listed in the checkpoint's `dimensions` array: `opening, width, centre_below_corners, forward, chin_below_nose, left_half_opening, right_half_opening`. It was fitted from mouth landmarks that MediaPipe measured on a consented speaker video ([`measure_speaker.py`](../../character/human_base/measure_speaker.py), [`fit_speaker.py`](../../character/human_base/fit_speaker.py)). The checkpoint stores `training_end_s = 9.2` and `validation_start_s = 9.48`. [character/human_base/README.md](../../character/human_base/README.md) describes this as 276 frames of the recorded interview.
 - Clean-ups:
   - Gaussian smoothing (σ = 0.6 frames, from the checkpoint).
   - Learned resting shapes during pauses longer than 0.18 s.
@@ -275,11 +275,11 @@ The face went through several likeness attempts before settling on the edited Vi
   - [`tripo_clay`](../../archive/tripo_clay/README.md): single-image TripoSR reconstruction.
   - [`view_likeness`](../../archive/view_likeness/README.md): view-dependent depth layers.
 - **Partly live folders:**
-  - [`likeness/`](../../likeness/README.md): photo-textured FLAME head, optional.
-  - [`external_likeness/`](../../external_likeness/README.md): generator and splat reconstructions of the clay design.
-  - [`stylized/`](../../stylized/README.md): an earlier skinned clay instructor.
-  - [`clay_portrait/`](../../clay_portrait/README.md): an earlier fitted clay figure. Its **`bind_acoustics.py`, `bind_train_acoustics.py` and `bind_phone_shape.py` are still the live lip-sync model.**
-  - [`human_base/`](../../human_base/README.md): the current Vincent edit. **`portable.py`, `portable_capture.py`, `vincent_lips.py`, `mouth_profile.py`, `measure_speaker.py`, `fit_speaker.py` are live.** Most other scripts there build full-body Blender performances.
+  - [`character/likeness/`](../../character/likeness/README.md): photo-textured FLAME head, optional.
+  - [`character/external_likeness/`](../../character/external_likeness/README.md): generator and splat reconstructions of the clay design.
+  - [`character/stylized/`](../../character/stylized/README.md): an earlier skinned clay instructor.
+  - [`character/clay_portrait/`](../../character/clay_portrait/README.md): an earlier fitted clay figure. Its **`bind_acoustics.py`, `bind_train_acoustics.py` and `bind_phone_shape.py` are still the live lip-sync model.**
+  - [`character/human_base/`](../../character/human_base/README.md): the current Vincent edit. **`portable.py`, `portable_capture.py`, `vincent_lips.py`, `mouth_profile.py`, `measure_speaker.py`, `fit_speaker.py` are live.** Most other scripts there build full-body Blender performances.
 
 See [archive/README.md](../../archive/README.md) for details.
 

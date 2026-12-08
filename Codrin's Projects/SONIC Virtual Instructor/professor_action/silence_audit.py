@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 import soundfile as sf
 
-from sonic import ASSETS, ROOT
+from motion.sonic import ASSETS, ROOT
 
 DECAY_S = .48
 PCM_ACTIVITY_DBFS = -45.

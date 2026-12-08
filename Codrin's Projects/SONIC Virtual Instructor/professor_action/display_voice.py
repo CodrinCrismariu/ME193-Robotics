@@ -92,7 +92,7 @@ class DisplayVoice:
         self.word_encoder = None
         try:
             if motion_words:
-                from speech_features import Meaning, semantic_encoder_key
+                from motion.speech_features import Meaning, semantic_encoder_key
 
                 self.meaning = Meaning(threads=2)
                 self.word_encoder = semantic_encoder_key()
@@ -116,7 +116,7 @@ class DisplayVoice:
             self.model.close()
 
     def encode_motion_words(self, text):
-        from speech_features import estimate_words
+        from motion.speech_features import estimate_words
 
         return self.pack_word_vectors(estimate_words(text, .32))
 

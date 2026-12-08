@@ -15,4 +15,4 @@ umask 077
 B=/cluster/tufts/c26fa1me0193/ccrism01
 source $B/kimodo-env/bin/activate
 nvidia-smi -L
-python -u train_action_v2.py "$@"
+python -u -m training.train_action_v2 "$@"

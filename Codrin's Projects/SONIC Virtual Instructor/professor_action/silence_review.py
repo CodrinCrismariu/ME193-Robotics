@@ -22,7 +22,7 @@ import soundfile as sf
 from head_display.record_simulation import (AUDIO_RATE, FPS, HEIGHT, PANE, VIEW_HEIGHT, WIDTH,
                                            font, portrait_server, sample_audio, studio_lighting)
 from professor_action.silence_audit import TURN_ROOT, digest, phrase_spans, read, source_file
-from sonic import ASSETS
+from motion.sonic import ASSETS
 
 PHASE_NAMES = {
     "digital_question": "Digital question · listening", "response_wait": "Waiting for reply",

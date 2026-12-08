@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 import wave
 
-from mqtt_service import DEFAULT_BROKER, Service, envelope, matrix_text
+from head_display.mqtt_service import DEFAULT_BROKER, Service, envelope, matrix_text
 from head_display.playback_cancel import cancel_owned, cancelled_reply
 from head_display.telemetry import asks_for_yaw
 
@@ -77,7 +77,7 @@ class Instructor:
                 else:
                     print(f"Voice ready after {time.monotonic()-warming:.2f} s",flush=True)
             self.voice_warmup.add_done_callback(report_warmup)
-        from edge_language import EdgeLanguage
+        from language.edge_language import EdgeLanguage
         from head_display.motion import Motion
         self.models = ThreadPoolExecutor(max_workers=1,thread_name_prefix='instructor-models')
         selected = os.environ.get("INSTRUCTOR_TRAJECTORY_BUNDLE")
@@ -89,7 +89,7 @@ class Instructor:
         self.native_instruction_words = os.environ.get("INSTRUCTOR_DISPLAY_INSTRUCTION_WORDS") == "1"
         self.native_motion_tokens = os.environ.get("INSTRUCTOR_DISPLAY_MOTION_TOKENS") == "1"
         if self.native_voice and os.environ.get("INSTRUCTOR_DISPLAY_MOTION_WORDS") == "1":
-            from speech_features import semantic_encoder_key
+            from motion.speech_features import semantic_encoder_key
             self.native_word_encoder = self.models.submit(semantic_encoder_key)
         self.tutor_warmup = self.models.submit(self.tutor.prime) if not self.kimodo else None
         streaming_tutor=bool(self.kimodo and self.kimodo.segments and os.environ.get("INSTRUCTOR_STREAM_TUTOR","1")=="1")
@@ -103,7 +103,7 @@ class Instructor:
                 begin=self.tutor.prepare_ordered if streaming_tutor else self.tutor.prepare_chat
                 self.tutor_preview=TutorPreview(begin)
         if not self.kimodo or streaming_tutor:
-            from clay_portrait.bind_acoustics import AcousticTake
+            from character.clay_portrait.bind_acoustics import AcousticTake
             self.models.submit(AcousticTake,self.root/"turns/welcome/voice.wav")
         self.planner = None
         self.motion = None
@@ -305,7 +305,7 @@ class Instructor:
             import numpy as np
             from head_display.listening_control import standing_reference
             from head_display.trajectory_playback import action_embedding, silent_part
-            from speech_features import Meaning
+            from motion.speech_features import Meaning
             if self.trajectory_meaning is None:
                 self.trajectory_meaning = Meaning(threads=1)
             intent = action_embedding(self.trajectory_meaning,request.motion)

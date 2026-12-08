@@ -9,7 +9,7 @@ import numpy as np
 from head_display.spatial_action import SpatialAction
 from head_display.spatial_reach import SpatialReach
 from professor_action.novel_eval import Landmarks, pose_margins
-from sonic import G1Simulation, session
+from motion.sonic import G1Simulation, session
 
 
 def read(path):

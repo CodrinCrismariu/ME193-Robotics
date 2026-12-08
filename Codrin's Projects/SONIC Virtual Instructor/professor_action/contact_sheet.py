@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from head_display.record_simulation import studio_lighting
-from sonic import ASSETS
+from motion.sonic import ASSETS
 
 
 def frames(model, renderer, poses, count, azimuth):

@@ -87,9 +87,13 @@ Useful options: `--no-board-io` (no MQTT/LED relay), `--scripted` (canned replie
 | [`docs/`](docs/) | Guides for [voice](docs/voice/README.md), [motion](docs/motion/README.md) and [face](docs/face/README.md); [`REDESIGN_GOAL.md`](docs/REDESIGN_GOAL.md) (spec + status log); `media/`; `history/` |
 | [`films/`](films/README.md) | The two Manim explainer films and their sources |
 | [`g1_presentation/`](g1_presentation/README.md) | Real-G1 classroom presentation with the iPhone face |
-| `clay_portrait/`, `human_base/`, `stylized/`, `likeness/`, `external_likeness/` | Building the professor's face (see [docs/face](docs/face/README.md)) |
+| `motion/` | Shared G1 motion code: SONIC rollouts, text-to-motion and co-speech models, speech-aligned features (see [docs/motion](docs/motion/README.md)) |
+| `voice/` | Speech synthesis helpers: the cloned professor voice (Qwen3-TTS), Piper fallback, voice setup |
+| `language/` | The first-generation on-board language model, still shipped in the board bundle |
+| `character/` | The professor's 3D character: the edited Vincent head (`human_base/`), the clay portrait, face reconstruction experiments, rig, clothes and export (see [docs/face](docs/face/README.md)) |
+| `training/` | Training and data-preparation scripts (`python -m training.<name>`, usually through [cluster/](cluster/README.md)) |
+| `setup/` | Download and verify the pinned public assets (`python -m setup.fetch_assets`) and their manifests |
 | [`archive/`](archive/README.md) | Earlier designs, kept for history |
-| `*.py` at the root | Shared runtime modules (SONIC, motion models, MQTT). They stay at the root because the board bundle imports them by these names. |
 
 | If you want to… | Look at |
 |---|---|

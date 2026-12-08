@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from sonic_reference import reference_inputs
+from motion.sonic_reference import reference_inputs
 
 FRAMES, BLOCK, FEATURES = 56, 4, 394
 BLOCKS = FRAMES // BLOCK

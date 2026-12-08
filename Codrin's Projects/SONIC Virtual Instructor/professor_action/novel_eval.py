@@ -9,7 +9,7 @@ import re
 import mujoco
 import numpy as np
 
-from sonic import ASSETS,ROOT
+from motion.sonic import ASSETS,ROOT
 
 
 def audit(output,bundle=None):

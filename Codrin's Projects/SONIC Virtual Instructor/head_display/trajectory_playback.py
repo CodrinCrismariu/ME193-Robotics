@@ -7,7 +7,7 @@ import numpy as np
 
 from head_display.speech_activity import wav_mask
 from head_display.trajectory import BLOCK, BLOCKS, CONTROL_HZ, FEATURES
-from speech_features import acoustic, estimate_words, waveform
+from motion.speech_features import acoustic, estimate_words, waveform
 
 
 @dataclass(frozen=True)

@@ -11,7 +11,7 @@ from scipy.signal import resample_poly
 import soundfile as sf
 
 from head_display.block_runtime import BlockPolicy
-from speech_features import Meaning
+from motion.speech_features import Meaning
 
 
 def build(root,first,second,out):

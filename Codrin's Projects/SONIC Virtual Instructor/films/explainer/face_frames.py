@@ -21,7 +21,7 @@ from tempfile import TemporaryDirectory
 
 import head_display.record_simulation as rec
 from head_display.articulation import timeline
-from human_base.mouth_profile import PROFILE
+from character.human_base.mouth_profile import PROFILE
 import numpy as np
 from professor_action.display_voice import CALIBRATION
 

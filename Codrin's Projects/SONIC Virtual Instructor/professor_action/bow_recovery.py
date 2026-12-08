@@ -3,7 +3,7 @@ import re
 
 import numpy as np
 
-from sonic import body_metrics
+from motion.sonic import body_metrics
 
 
 PLAIN_BOW = re.compile(

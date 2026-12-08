@@ -18,7 +18,7 @@ from professor_action.human_cospeech import HumanCoSpeech, body_reference
 from professor_action.hybrid_motion import Entry, JOIN_TICKS, SpeechArmTracking, SpeechTrack, free_speech_arm
 from professor_action.jetson_motion_link import TOPIC, measured_state
 from professor_action.kimodo_bridge import Reference, Simulation
-from sonic_reference import JOINT_ORDER
+from motion.sonic_reference import JOINT_ORDER
 
 
 class HybridTests(unittest.TestCase):

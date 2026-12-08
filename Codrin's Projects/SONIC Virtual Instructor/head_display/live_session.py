@@ -13,7 +13,7 @@ import zmq
 
 from head_display.feedback_publisher import REPORT
 from head_display.proprioception import state
-from sonic import ASSETS,G1Simulation,reserve_stance,session
+from motion.sonic import ASSETS,G1Simulation,reserve_stance,session
 
 
 def capture(endpoint,host,port,out,stop,timeout):
