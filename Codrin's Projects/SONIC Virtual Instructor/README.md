@@ -4,15 +4,19 @@
 
 ME193 Robotics, Tufts University · Codrin Crismariu
 
-[![Demo: five spoken questions, answered live](docs/media/demo-preview.gif)](docs/media/demo.mp4)
+![Demo: five spoken questions, answered live](docs/media/demo.gif)
 
-**▶ [Watch the full 1:45 demo with sound](docs/media/demo.mp4)**. Unedited screen recording of the live page. The five questions are spoken in a voice clone of me; the page hears them through the normal microphone path, so nothing is scripted.
+A screen recording of the live page, shortened to 46 s; the captions are what was said. The five questions are spoken in a voice clone of me and go through the normal microphone path, so nothing is scripted. The full 1:45 recording with sound is kept on the project laptop (`docs/media/demo.mp4`, not in git).
 
 | "Can you wave at me and say hi?" | "Bow and then explain torque." | "What is a PID controller?" |
 |---|---|---|
 | ![wave](docs/media/wave.png) | ![bow](docs/media/bow.png) | ![pid](docs/media/pid.png) |
 
-Two explainer films go deeper: [**Chris's Retirement Plan**](films/explainer/Chris_Retirement_Plan.mp4) (the whole system, narrated by the cloned professor) and [**How the LLM and LoRA work**](films/llm_lora/LLM_and_LoRA.mp4) (inside the fine-tuned tutor, narrated by me). See [films/](films/README.md).
+Two explainer films go deeper (fast-forward previews below; see [films/](films/README.md)):
+
+| Chris's Retirement Plan: the whole system | How the LLM and LoRA work: inside the tutor |
+|---|---|
+| ![Chris's Retirement Plan film, fast-forward](films/explainer/Chris_Retirement_Plan.gif) | ![How the LLM and LoRA work film, fast-forward](films/llm_lora/LLM_and_LoRA.gif) |
 
 ---
 
@@ -68,7 +72,7 @@ Useful options: `--no-board-io` (no MQTT/LED relay), `--scripted` (canned replie
 
 | Piece | How | Details |
 |---|---|---|
-| **Tutor LLM** | Liquid AI's LFM2.5-1.2B-Instruct, LoRA-fine-tuned (rank 32) on 1,216 question → reply examples written by a Qwen3-32B teacher in the professor's style (from his own writing, which stays private). Merged, quantized to 4 bits (Q4_0) and served on the UNO Q by llama.cpp. | [cluster/llm](cluster/llm/README.md) · [film](films/llm_lora/LLM_and_LoRA.mp4) |
+| **Tutor LLM** | Liquid AI's LFM2.5-1.2B-Instruct, LoRA-fine-tuned (rank 32) on 1,216 question → reply examples written by a Qwen3-32B teacher in the professor's style (from his own writing, which stays private). Merged, quantized to 4 bits (Q4_0) and served on the UNO Q by llama.cpp. | [cluster/llm](cluster/llm/README.md) · [film](films/llm_lora/LLM_and_LoRA.gif) |
 | **Voice** | Qwen3-TTS (big, GPU) cloned the professor's voice to make hundreds of training clips; Pocket TTS (small, CPU) was fine-tuned on them so it runs live on the laptop. | [docs/voice](docs/voice/README.md) |
 | **Face** | Blender Studio's Vincent character, edited into the professor; 9 mouth shapes + blink baked into one `glb`; lip sync from audio; gaze from a camera face detector. | [docs/face](docs/face/README.md) |
 | **Actions** | NVIDIA Kimodo generated teacher motions for 46 body-level prompts × 24 samples; takes SONIC couldn't track were thrown out, leaving 2,972 training examples; a small diffusion model learned them from casual phrasings ("take a bow"). | [docs/motion](docs/motion/README.md) |

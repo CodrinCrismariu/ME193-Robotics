@@ -15,3 +15,7 @@ cluster/storage-archive-*/
 # Manim render caches (regenerated on render)
 films/explainer/media/
 films/llm_lora/tex_cache/
+
+# Videos stay on the laptop; the README shows GIF previews
+*.mp4
+*.webm
