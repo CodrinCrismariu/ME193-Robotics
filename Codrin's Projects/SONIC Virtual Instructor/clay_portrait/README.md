@@ -51,7 +51,7 @@ $env:INSTRUCTOR_CLAY_SOURCE = 'clay-portrait'
 
 The hair builder reads the nine cached masks, lock observations and calibrated scalp. On a fresh installation, build the registrations and run the SAM observation workflow in the hair recipe first. The trained acoustic weights, phoneme-shape weights and the CMU dictionary live under `checkpoints/portrait-*`. The garment builder verifies the downloaded source archive and the body-pigment SHA-256. The head, garment and rendered scenes can be rebuilt on CPU.
 
-[Hair observations and build](../assets/likeness/private/clay-portrait/hair/README.md) · [Face construction and measurements](../assets/likeness/private/clay-portrait/face/face-method.md) · [Synthetic voice preparation](../VOICE.md)
+[Hair observations and build](../assets/likeness/private/clay-portrait/hair/README.md) · [Face construction and measurements](../assets/likeness/private/clay-portrait/face/face-method.md) · [Synthetic voice preparation](../docs/history/VOICE.md)
 
 ## Checks and limits
 

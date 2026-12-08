@@ -1,12 +1,12 @@
 """Synthesize the film narration in the professor's voice (the live demo's Pocket bundle), one WAV per beat.
 
-    .venv/Scripts/python -m film_manim.narrate            # from the repo root; writes film_manim/audio/
-    .venv/Scripts/python -m film_manim.narrate 3 5        # only beats 3 and 5
-    .venv/Scripts/python -m film_manim.narrate --lines F  # Qwen job input: TAKES takes of every sentence spelling
-    .venv/Scripts/python -m film_manim.narrate --qwen DIR # assemble the beats from the Qwen takes in DIR
+    .venv/Scripts/python -m films.explainer.narrate            # from the repo root; writes films/explainer/audio/
+    .venv/Scripts/python -m films.explainer.narrate 3 5        # only beats 3 and 5
+    .venv/Scripts/python -m films.explainer.narrate --lines F  # Qwen job input: TAKES takes of every sentence spelling
+    .venv/Scripts/python -m films.explainer.narrate --qwen DIR # assemble the beats from the Qwen takes in DIR
 
 Each sentence is rendered separately and joined with a short pause, the way the live page streams phrases.
-Writes film_manim/audio/beatN.wav and film_manim/audio/timing.json (seconds per beat and per sentence).
+Writes films/explainer/audio/beatN.wav and films/explainer/audio/timing.json (seconds per beat and per sentence).
 """
 import json
 import shutil

@@ -25,4 +25,4 @@ source $B/qwen-tts-env/bin/activate
 MODEL=$B/hf-models/Qwen3-TTS-12Hz-1.7B-Base
 [ -f $MODEL/model.safetensors ] || python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-TTS-12Hz-1.7B-Base', local_dir='$MODEL')"
 nvidia-smi -L
-python -u film_manim/qwen_takes.py --model $MODEL --ref $W/ref --lines $W/lines.jsonl --out $W/takes
+python -u films/explainer/qwen_takes.py --model $MODEL --ref $W/ref --lines $W/lines.jsonl --out $W/takes

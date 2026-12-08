@@ -14,6 +14,14 @@ ROOT=Path(__file__).resolve().parent
 DEFAULT_BROKER="ws://test.mosquitto.org:8080/mqtt"
 
 
+def legacy_path():
+    """The workstation `worker` role uses the first-generation renderer, now kept under archive/ (see archive/README.md)."""
+    import sys
+    legacy=str(ROOT/"archive")
+    if (ROOT/"archive").is_dir() and legacy not in sys.path:
+        sys.path.append(legacy)
+
+
 def envelope(payload,name):
     data=json.loads(payload) if payload.lstrip().startswith("{") else {"prompt":payload}
     if not isinstance(data,dict) or not isinstance(data.get("prompt"),str):
@@ -21,7 +29,7 @@ def envelope(payload,name):
     prompt=data["prompt"].strip()
     if not prompt or len(prompt)>640:
         raise ValueError("Use an instruction between 1 and 640 characters.")
-    topic=re.search(r"\bon\s+(?:the\s+)?(?:MQTT\s+)?topic\s+[\x22']?([\w/.-]+)",prompt,re.I)
+    topic=re.search(r"\b(?:on|to)\s+(?:the\s+)?(?:MQTT\s+)?topic\s+[\x22']?([\w/.-]+)",prompt,re.I)
     msg=re.search(r'\bmessage\s+[\x22\u201c]([^\x22\u201d]+)[\x22\u201d]',prompt,re.I)
     default_ack="I am done" if re.search(r"\b(done|finished)\b",prompt,re.I) else None
     reply_to=data.get("reply_to",topic.group(1).rstrip(".") if topic else name)  # "on topic codrin." ends a sentence
@@ -185,6 +193,7 @@ class Service:
         self.current=None
 
     def simulate(self,text,actor):
+        legacy_path()
         from demo import run
         plan=json.loads(text)
         rid=plan["id"]
@@ -213,6 +222,7 @@ class Service:
             from edge_language import EdgeLanguage
             model=EdgeLanguage()
         else:
+            legacy_path()
             from engine import MotionSimulator
             model=MotionSimulator()
         self.client.connect(*self.endpoint)

@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 cd -- "$(dirname -- "$0")"
-out=../runs/professor-action/presentation-rehearsal/phone
+out=../../runs/professor-action/presentation-rehearsal/phone
 mkdir -p -- "$out"
 state="$out/usb-install-status.txt"
 stage() { printf '%s\n' "$1" > "$state"; }

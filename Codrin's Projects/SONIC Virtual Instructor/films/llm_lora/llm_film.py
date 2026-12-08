@@ -1,9 +1,9 @@
 """Inside Chris's brain: how the Uno Q's language model works and how LoRA fine-tuned it. 3b1b-style Manim film.
 
-Narrated by Codrin's recording (film_llm/voice/voiceover.wav). Animations wait on Whisper word times
-(film_llm/voice/timing.json, from `python -m film_llm.transcribe`). Render from film_llm/:
+Narrated by Codrin's recording (films/llm_lora/voice/voiceover.wav). Animations wait on Whisper word times
+(films/llm_lora/voice/timing.json, from `python -m films.llm_lora.transcribe`). Render from films/llm_lora/:
 
-    ../film_manim/.venv/Scripts/manim -qh --media_dir <outside the project path> llm_film.py LLMFilm
+    ../explainer/.venv/Scripts/python -m manim -qh --media_dir <outside the project path> llm_film.py LLMFilm
 """
 import json
 from pathlib import Path

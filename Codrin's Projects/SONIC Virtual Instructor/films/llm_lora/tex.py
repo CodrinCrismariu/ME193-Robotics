@@ -3,7 +3,7 @@
     Tx(r"$\\mathrm{softmax}\\left(\\frac{QK^\\top}{\\sqrt{d}}\\right)V$", 1.2, YELLOW)
     Tx("plain words in Computer Modern", 0.8)
 
-`size` 1.0 is roughly the height of a 3b1b body-text line. Renders are cached in film_llm/tex_cache.
+`size` 1.0 is roughly the height of a 3b1b body-text line. Renders are cached in films/llm_lora/tex_cache.
 """
 import hashlib
 import re

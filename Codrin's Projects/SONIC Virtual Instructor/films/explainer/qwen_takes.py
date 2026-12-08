@@ -1,7 +1,7 @@
 """Render the film narration with Qwen3-TTS (voice-cloned from the professor reference), several takes per line.
 
 Runs on the Tufts GPU job (cluster/film-qwen.sbatch). Reads a JSONL of {"id", "text"} rows and writes ID.wav per row.
-film_manim.narrate --qwen DIR then picks the best take of each sentence with Whisper and assembles the beats.
+films.explainer.narrate --qwen DIR then picks the best take of each sentence with Whisper and assembles the beats.
 """
 import argparse
 import json

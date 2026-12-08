@@ -1,10 +1,10 @@
 """Narrated explainer of Chris's Retirement Plan (Manim Community Edition, no LaTeX).
 
-Narration: run `python -m film_manim.narrate` from the repo root first. It writes film_manim/audio/beatN.wav and
+Narration: run `python -m films.explainer.narrate` from the repo root first. It writes films/explainer/audio/beatN.wav and
 audio/timing.json, including Whisper word timestamps; each beat starts its WAV and reveals things on spoken words.
 
-    film_manim/.venv/Scripts/manim -ql --media_dir DIR film_manim/pipeline.py Pipeline     # quick check
-    film_manim/.venv/Scripts/manim -qh --media_dir DIR film_manim/pipeline.py Pipeline     # final 1080p
+    films/explainer/.venv/Scripts/manim -ql --media_dir DIR films/explainer/pipeline.py Pipeline     # quick check
+    films/explainer/.venv/Scripts/manim -qh --media_dir DIR films/explainer/pipeline.py Pipeline     # final 1080p
 (DIR must not contain an apostrophe: Manim's concat step breaks on it.)
 """
 import json
@@ -24,9 +24,9 @@ config.background_color = BG
 
 AUDIO = Path(__file__).resolve().parent / "audio"
 TIMING = json.loads((AUDIO / "timing.json").read_text())
-FACE_DIR = Path(os.environ.get("FILM_FACE_DIR", Path(__file__).resolve().parent / "face"))  # film_manim.face_frames output
+FACE_DIR = Path(os.environ.get("FILM_FACE_DIR", Path(__file__).resolve().parent / "face"))  # films.explainer.face_frames output
 FACE_FPS = 30
-REFERENCE_PHOTO = Path(__file__).resolve().parents[1] / "assets/likeness/private/ceeo.png"  # Tufts CEEO faculty portrait
+REFERENCE_PHOTO = Path(__file__).resolve().parents[2] / "assets/likeness/private/ceeo.png"  # Tufts CEEO faculty portrait
 
 HI = ['.............', '...X..X...X..', '...X..X......', '...XXXX...X..', '...X..X...X..', '...X..X...X..', '...X..X...X..', '.............']
 
@@ -117,7 +117,7 @@ def rgba(path):
 
 
 class Face:
-    """The professor's rendered 3D face (film_manim.face_frames), lip-syncing whatever beat is playing.
+    """The professor's rendered 3D face (films.explainer.face_frames), lip-syncing whatever beat is playing.
 
     Its frame follows the scene clock; its centre, width and border opacity are ValueTrackers, so it can glide
     between the laptop screen and the corner without freezing the mouth."""

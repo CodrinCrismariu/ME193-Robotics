@@ -23,9 +23,9 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WEB_MODEL = ROOT / "runs/uno-face/web/professor.glb"
-PHONE_MODEL = ROOT / "ios/Professor/Resources/professor.glb"
+PHONE_MODEL = ROOT / "g1_presentation/ios/Professor/Resources/professor.glb"
 THREE = ROOT / "assets/tools/spark-renderer"
 
 BAKE = r"""

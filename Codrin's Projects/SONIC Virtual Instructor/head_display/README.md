@@ -1,4 +1,21 @@
-# Mounted professor
+# head_display: the professor's shared runtime
+
+> **Start here.** This package holds the runtime shared by the laptop demo and the UNO Q board: turns, voice, face, speech recognition and the board services. The live demo's entry point is [`professor_action/live_demo.py`](../professor_action/README.md); the project overview is the [root README](../README.md). Topic guides: [voice](../docs/voice/README.md) · [face](../docs/face/README.md) · [motion](../docs/motion/README.md) · [board](../board/README.md). The text below the map is the original guide to the mounted (board-served) professor and is still accurate for that flow; `package.py` ships this file inside the board bundle.
+
+| Area | Files |
+|---|---|
+| A conversation turn | `live_turn.py` (streams the tutor's reply, runs tool calls, holds speech during actions), `phrases.py` (speech boundaries and phrase cuts), `service.py` (the instructor HTTP service) |
+| Talking to the UNO Q | `board_io.py` (MQTT + LED relay client and board side), `bridge_main.py` + `app.yaml` (App Lab entry), `package.py` (builds the board bundle), `setup.sh`, `*.service` |
+| Hearing | `display_asr.py` (`LocalWhisper`), `speech_input.js`, `client_asr.js`, `asr_worker.js` |
+| Speaking | `pocket.py`, `install_pocket.py` (Pocket TTS), `laptop_voice.js` (plays phrases and fillers through the face), `speech_activity.py`, `playback_cancel.py` |
+| The face | `face.js`, `portrait_scene.js`, `player.js`, `attention.js` (gaze), `build_face.py`, `capture.py`, `articulation.py` |
+| Motion | `action_v2.py` (text-to-motion sampler), `action_text.py` (MiniLM caption embedding), `motion_features.py`, `live_simulation.py` and `live_session.py` (50 Hz G1 simulation), `listening_control.py` (stance while listening), `streaming.py`, older paths `kimodo_turn.py`, `native_action.py` |
+| Laptop display (older flow) | `laptop.py` (**Talk to Instructor.cmd**), `display_server.py`, `display_certificate.py`, `index.html` |
+| Tests | `test_*.py`, run with `python -m pytest head_display` |
+
+---
+
+## Mounted professor
 
 The Uno Q runs the tutor, device tools, professor voice and mouth timing. The display runs the camera and microphone models and sends its completed transcript to the Uno Q. The G1 EDU's Jetson runs the SONIC deployment when the robot is connected. The original board page at **http://10.243.94.25:8088/** still serves playback and the Uno's own microphone.
 
@@ -218,7 +235,7 @@ python -m professor_action.cadence_board_compare --profiles native-display-instr
 
 ## Voice fine-tuning with generated speech history
 
-This Pocket fine-tune used 640 approved Qwen recordings and 56 development recordings. Rank-8 updates covered the attention and feed-forward output projections in the final two transformer blocks, for 114,688 trained values. Some preceding audio frames came from the frozen Pocket model during training. The codec and one-step sampler stayed frozen. Whole topics and matching clauses from the new conversation set were kept out of training. [Training code](../professor_action/tune_pocket_acoustic.py) · [Scheduled sampling paper](https://papers.nips.cc/paper_files/paper/2015/hash/e995f98d56967d946471af29d7bf99f1-Abstract.html)
+This Pocket fine-tune used 640 approved Qwen recordings and 56 development recordings. Rank-8 updates covered the attention and feed-forward output projections in the final two transformer blocks, for 114,688 trained values. Some preceding audio frames came from the frozen Pocket model during training. The codec and one-step sampler stayed frozen. Whole topics and matching clauses from the new conversation set were kept out of training. [Training code](../archive/professor_action/tune_pocket_acoustic.py) · [Scheduled sampling paper](https://papers.nips.cc/paper_files/paper/2015/hash/e995f98d56967d946471af29d7bf99f1-Abstract.html)
 
 A 20-line development comparison selected the half-strength weight blend. On 60 separate lines in the actual Pocket INT8 runtime, the old and blended voices scored 27 and 25 spoken-word edits, respectively, over 694 words. Recognition of technical terms rose from 21 to 23 of 24. Median pitch error relative to the teacher fell from 1.14 to 0.78 semitones. Median speaker cosine against the real held-out excerpt moved from 0.937 to 0.939. The blend had higher spectral error against Qwen. [Held-out readback](../runs/professor-action/voice-motion-stack/display-polish/voice-history-v2/blend-heldout.json) · [Speaker comparison](../runs/professor-action/voice-motion-stack/display-polish/voice-history-v2/blend-speaker.json)
 
@@ -228,7 +245,7 @@ The shared waveform, face timing, and learned motion cues passed on the laptop w
 
 Five matched scripted turns on the isolated Uno Q used the same tutor replies. Median estimated first speech was 5.03 s with the blend and 4.94 s with the earlier voice. The blend played a 24.23-second explanation with a longest voiced pause of 0.37 s and kept camera tracking and the learned motion references active. The motor reply still paused for 1.94 s. The blend is a verified staged option. The live instructor uses the earlier filtered Pocket profile. [Board playback test](../runs/professor-action/voice-motion-stack/display-polish/voice-history-v2/uno-half/verified-voice-playback.json)
 
-The private Tufts phrase dataset contains 200 exact-readback crops from 153 approved Qwen recordings. It includes 103 clips under two seconds and 61 that end inside a sentence. The audit preserves the parent recording and cut times for each clip. [Phrase preparation](../professor_action/prepare_voice_fragments.py) · [Dataset summary](../runs/professor-action/voice-motion-stack/display-polish/voice-history-v2/aligned-phrases.json)
+The private Tufts phrase dataset contains 200 exact-readback crops from 153 approved Qwen recordings. It includes 103 clips under two seconds and 61 that end inside a sentence. The audit preserves the parent recording and cut times for each clip. [Phrase preparation](../archive/professor_action/prepare_voice_fragments.py) · [Dataset summary](../runs/professor-action/voice-motion-stack/display-polish/voice-history-v2/aligned-phrases.json)
 
 ## Short-phrase voice training
 

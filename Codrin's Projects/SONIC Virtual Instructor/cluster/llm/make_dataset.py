@@ -183,11 +183,17 @@ def render(segments, request):
         elif kind == "mqtt_ack":
             if not isinstance(value, dict):
                 raise ValueError("mqtt shape")
+            # chris-v1's teacher copied the prompt's example topic ("fred") into 63 of 70 acks for requests that
+            # never mentioned MQTT; the model then sent unrequested messages. Only requested acks, on named topics.
+            if not re.search(r"\bM\.?\s?Q\.?\s?T\.?\s?T\b", request, re.I):
+                raise ValueError("unrequested mqtt_ack")
             args = []
             topic = str(value.get("topic") or "").strip()
             if topic:
                 if not re.fullmatch(r"[\w/.-]{1,120}", topic):
                     raise ValueError("topic")
+                if not re.search(r"(?<![\w/.-])" + re.escape(topic) + r"(?![\w/-])", request, re.I):
+                    raise ValueError("mqtt topic not named in the request")
                 args.append(f"topic={quote(topic)}")
             args.append(f"message={quote(str(value.get('message') or 'I am done').strip()[:120])}")
             acks.append(f"mqtt_ack({', '.join(args)})")

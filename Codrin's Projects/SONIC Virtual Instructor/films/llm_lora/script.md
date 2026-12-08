@@ -5,7 +5,7 @@ About 450 words, which is roughly 2:50 to 3:00 at a calm pace (150 to 160 words 
 
 ## How to record
 
-- **One file per scene:** `scene01.wav` … `scene09.wav`, in `film_llm/voice/`. Retakes are easier and I can sync each one separately. One long file also works.
+- **One file per scene:** `scene01.wav` … `scene09.wav`, in `films/llm_lora/voice/`. Retakes are easier and I can sync each one separately. One long file also works.
 - **Format:** any common format (wav, m4a, mp3). A quiet room, about 20 cm from the mic.
 - **Pacing:** read at a relaxed pace. Pause briefly at each `/`. The animation follows your timing, so you don't need to hit a target length.
 - **Wording:** you can reword lines to sound like you. Keep the **bold** words, because animations are timed to them. If you change one, tell me.

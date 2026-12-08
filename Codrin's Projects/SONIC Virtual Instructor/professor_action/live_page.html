@@ -121,7 +121,7 @@ async function poll() {
       $('llm').innerHTML = dot('on') + (t.first_token_s != null ? `first token ${t.first_token_s.toFixed(2)} s · ${t.tokens} tokens` : 'thinking…');
     } else $('llm').innerHTML = dot('on') + 'ready';
     if (t.total_s) $('llmS').textContent = `LFM2.5 1.2B · ${(t.tokens / Math.max(.1, t.total_s - (t.first_token_s||0))).toFixed(1)} tok/s last reply`;
-    const tools = (live.tools || []).map(c => c.name + (c.arguments?.description ? `(${c.arguments.description})` : c.arguments?.text ? `(${c.arguments.text})` : c.value != null ? ` = ${c.value}°` : ''));
+    const tools = (live.tools || []).map(c => c.name + (c.arguments?.description ? `(${c.arguments.description})` : c.arguments?.text ? `(${c.arguments.text})` : c.arguments?.message ? `(${c.arguments.message})` : c.value != null ? ` = ${c.value}°` : ''));
     $('tools').textContent = tools.length ? tools.join(' · ') : (live.id ? 'speech only' : '—');
     $('toolsS').textContent = live.source === 'mqtt' ? 'request came over MQTT' : '';
     const acts = live.actions || [];
@@ -132,6 +132,7 @@ async function poll() {
     $('reply').textContent = live.reply ? live.reply.slice(-160) : '';
     $('ctrl').textContent = s.state === 'idle' ? 'listening stance' : (last && last.state === 'playing' ? 'action' : 'co-speech');
     $('mqtt').innerHTML = s.mqtt_connected ? dot('on') + 'connected' : dot('warn') + 'not connected';
+    window.demoState = s;
     if (s.state === 'idle' && live.id && live.id !== lastId) { lastId = live.id; setTimeout(() => setBanner('Say “Hey Chris, …”'), 1500); }
   } catch { $('llm').innerHTML = dot('bad') + 'demo server disconnected'; }
   setTimeout(poll, 250);
@@ -156,6 +157,120 @@ $('typed').onsubmit = async e => {
   setBanner('“' + prompt + '”', true);
   await fetch('/api/cmd', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({prompt, voice: 'professor', tutor: 'full'})});
 };
+</script>
+<script>
+// Recording mode (open /?record=1): a scripted demo for the README video.
+// Prerecorded questions (/display/fillers/question-N.wav) are fed to the face's microphone instead of the room,
+// the camera stays off, and the tab is captured with its sound and saved as a .webm download.
+if (new URLSearchParams(location.search).has('record')) (() => {
+  const face = $('face');
+  // ?record=audio records only the page's sound (for a browser that records the screen separately);
+  // a white flash in the corner marks the moment the sound recording starts, to line the two up later.
+  const audioOnly = new URLSearchParams(location.search).get('record') === 'audio';
+  let ctx = null, mic = null, recorder = null, chunks = [], mix = null;
+  const audioCtx = () => (ctx ??= new AudioContext());
+  const mixer = () => (mix ??= audioCtx().createMediaStreamDestination());
+  function patch() {
+    const win = face.contentWindow, media = win?.navigator?.mediaDevices;
+    if (!media || media.recordingPatch) return;
+    media.recordingPatch = true;
+    // Everything the face plays (voice, fillers) is also sent to the recording mix.
+    const connect = win.AudioNode.prototype.connect;
+    win.AudioNode.prototype.connect = function (target, ...rest) {
+      const result = connect.call(this, target, ...rest);
+      if (target instanceof win.AudioDestinationNode) {
+        const context = this.context;
+        if (!context.recordingTap) {
+          context.recordingTap = context.createMediaStreamDestination();
+          audioCtx().createMediaStreamSource(context.recordingTap.stream).connect(mixer());
+        }
+        connect.call(this, context.recordingTap);
+      }
+      return result;
+    };
+    media.getUserMedia = async constraints => {
+      if (constraints?.video) throw new DOMException('Camera is off while recording the demo', 'NotAllowedError');
+      mic = audioCtx().createMediaStreamDestination();
+      return mic.stream;
+    };
+  }
+  face.addEventListener('load', patch);
+  patch();
+
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9;display:flex;gap:8px;align-items:center;background:#0f1a1cf0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)';
+  panel.innerHTML = '<span id="recState">recording mode · start the professor first</span><button id="recGo" type="button">● Record demo</button>';
+  document.body.append(panel);
+  const say = text => { $('recState').textContent = text; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const listening = () => {
+    const status = face.contentDocument?.querySelector('#micStatus')?.textContent || '';
+    return /Hey Chris|listening/.test(status) && window.demoState?.state === 'idle' && !window.demoState?.current;
+  };
+  async function until(test, ms) { const end = Date.now() + ms; while (Date.now() < end) { if (test()) return true; await sleep(200); } return false; }
+  async function ask(n) {
+    const data = await fetch(`/display/fillers/question-${n}.wav`).then(r => { if (!r.ok) throw Error(`question-${n}.wav missing`); return r.arrayBuffer(); });
+    const clip = await audioCtx().decodeAudioData(data);
+    const source = ctx.createBufferSource();
+    source.buffer = clip;
+    source.connect(mic);              // what the professor hears
+    source.connect(ctx.destination);  // what the room and a tab capture hear
+    source.connect(mixer());          // what an audio-only recording hears
+    source.start();
+    await sleep(clip.duration * 1000);
+  }
+  window.recordingKit = {ask, listening};
+  window.recordTurns = [];  // what the server recorded for each answer (prompt, reply, tool calls)
+  $('recGo').onclick = async () => {
+    if (!mic) { say('click “Start the professor” first'); return; }
+    $('recGo').disabled = true;
+    try {
+      await audioCtx().resume();
+      const stream = audioOnly ? mixer().stream : await navigator.mediaDevices.getDisplayMedia({video: {frameRate: 30}, audio: true,
+        preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include'});
+      const type = audioOnly ? 'audio/webm;codecs=opus' :
+        ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+      recorder = new MediaRecorder(stream, audioOnly ? {mimeType: type, audioBitsPerSecond: 128000} : {mimeType: type, videoBitsPerSecond: 6e6});
+      chunks = [];
+      recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+      const saved = new Promise(r => { recorder.onstop = r; });
+      recorder.start(1000);
+      if (audioOnly) {
+        const flash = document.createElement('div');
+        flash.style.cssText = 'position:fixed;left:0;top:0;width:90px;height:90px;background:#fff;z-index:10';
+        document.body.append(flash);
+        setTimeout(() => flash.remove(), 300);
+        window.recordingStartedAt = Date.now();
+      }
+      await sleep(2500);
+      for (let n = 1; ; n++) {
+        const probe = await fetch(`/display/fillers/question-${n}.wav`, {cache: 'no-store'});
+        if (!probe.ok) break;
+        say(`question ${n}`);
+        await until(listening, 60000);
+        await ask(n);
+        await until(() => !listening(), 15000);   // the professor picked it up
+        say(`answer ${n}`);
+        await until(listening, 150000);           // reply finished, listening again
+        const last = window.demoState?.last || {};
+        window.recordTurns.push({question: n, prompt: last.tutor?.prompt, reply: last.reply, tools: last.tools,
+          state: last.state, error: last.error, actions: (last.actions || []).map(a => [a.description, a.state])});
+        await sleep(2000);
+      }
+      say('saving…');
+      recorder.stop();
+      if (!audioOnly) for (const track of stream.getTracks()) track.stop();
+      await saved;
+      const link = document.createElement('a');
+      window.recordingBlob = new Blob(chunks, {type: audioOnly ? 'audio/webm' : 'video/webm'});
+      link.href = URL.createObjectURL(window.recordingBlob);
+      link.download = `chris-demo-${audioOnly ? 'audio-' : ''}${new Date().toISOString().replace(/[:.]/g, '-')}.webm`;
+      link.click();
+      say('saved to Downloads: ' + link.download);
+    } catch (error) { say('recording failed: ' + error.message); recorder?.state === 'recording' && recorder.stop(); }
+    finally { $('recGo').disabled = false; }
+  };
+})();
 </script>
 </body>
 </html>

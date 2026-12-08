@@ -156,6 +156,26 @@ YAW_CLAIM = re.compile(r"\d[\d.]*\s*(?:°|degrees?)|\b(?:yaw|heading|facing)\b[^
 SENTENCE_END = re.compile(r"[.!?]+(?=\s|$)")
 # "Bow while you explain ..." keeps talking through the action; anything else ("bow and then explain", "bow")
 # runs it in sequence: the reply pauses during the action and continues when it ends.
+MQTT_WORD = re.compile(r"\bM\.?\s?Q\.?\s?T\.?\s?T\b", re.I)
+
+
+def spoken_ack(request, call, default_topic):
+    """The acknowledgement a spoken turn may send, or None.
+
+    The tutor sometimes adds an unrequested mqtt_ack (e.g. topic "fred") to ordinary spoken answers. A spoken turn
+    publishes only when the user said "MQTT", on the topic the user named (default: this instructor's own topic),
+    never on one the model made up.
+    """
+    if not MQTT_WORD.search(request):
+        return None
+    from mqtt_service import envelope
+    try:
+        _, topic, message = envelope(request, default_topic)
+    except ValueError:
+        return None
+    return dict(topic=topic, message=message or call.get("message") or "I am done")
+
+
 SIMULTANEOUS = re.compile(r"\b(?:while|as you(?:'re| are)?|during|at the same time|simultaneously|meanwhile)\b", re.I)
 
 
@@ -326,7 +346,13 @@ def run_live(app, job, started):
                 yaw_guard.active = True
                 yield spoken
             elif value.name == "mqtt_ack":
-                acks.append(value.arguments)
+                # MQTT jobs carry their own reply topic; spoken turns publish only when asked (see spoken_ack).
+                ack = value.arguments if job.get("dest") else spoken_ack(request, value.arguments, app.name)
+                if ack is None:
+                    result.setdefault("ignored_calls", []).append(dict(name="mqtt_ack", arguments=value.arguments))
+                    continue
+                acks.append(ack)
+                result["tools"].append(dict(name="mqtt_ack", arguments=ack))  # sent after the reply
         text = say("", final=True)
         if text:
             yield text

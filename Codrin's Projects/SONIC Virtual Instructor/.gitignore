@@ -13,5 +13,5 @@ logs/
 cluster/storage-archive-*/
 
 # Manim render caches (regenerated on render)
-film_manim/media/
-film_llm/tex_cache/
+films/explainer/media/
+films/llm_lora/tex_cache/

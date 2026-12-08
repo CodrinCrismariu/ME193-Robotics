@@ -134,7 +134,7 @@ def main():
         tar.add(ROOT/"Talk to Instructor.cmd",arcname="laptop/Talk to Instructor.cmd")
         tar.add(SOURCE/"bridge_main.py",arcname="app-lab/sonic-instructor/python/main.py")
         tar.add(SOURCE/"app.yaml",arcname="app-lab/sonic-instructor/app.yaml")
-        tar.add(ROOT/"uno_q/sketch",arcname="app-lab/sonic-instructor/sketch")
+        tar.add(ROOT/"board/sketch",arcname="app-lab/sonic-instructor/sketch")
         tar.add(SOURCE/"setup.sh",arcname="setup.sh")
         for name in ("sonic-instructor-tutor.service", "sonic-instructor-mqtt.service"):
             tar.add(SOURCE/name,arcname=name)

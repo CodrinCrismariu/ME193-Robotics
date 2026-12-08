@@ -1,6 +1,6 @@
 """Grab frames from a rendered video and tile them into one labelled contact sheet for visual review.
 
-    python film_manim/check_frames.py VIDEO OUT.png [--every 2] [--times 1.5,3,4.2]
+    python films/explainer/check_frames.py VIDEO OUT.png [--every 2] [--times 1.5,3,4.2]
 """
 import argparse
 

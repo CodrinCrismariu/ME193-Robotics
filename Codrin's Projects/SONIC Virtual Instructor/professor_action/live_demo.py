@@ -39,6 +39,9 @@ def main():
     args = parser.parse_args()
     os.environ["INSTRUCTOR_LIVE_TOOLS"] = "1"
     os.environ["INSTRUCTOR_DISPLAY_VOICE_ONLY"] = "1"
+    action_v2 = Path(__file__).resolve().parents[1] / "checkpoints/action-v2mv-30k"  # the selected live action model (docs/motion)
+    if action_v2.is_dir():
+        os.environ.setdefault("INSTRUCTOR_ACTION_V2", str(action_v2))
     if args.scripted:
         os.environ["INSTRUCTOR_SCRIPTED_TUTOR"] = "1"
     instructor = f"http://127.0.0.1:{args.service_port}"

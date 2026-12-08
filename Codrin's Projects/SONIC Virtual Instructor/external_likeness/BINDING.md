@@ -4,7 +4,7 @@ The clay instructor uses an image-to-3D generator for its visible head surface. 
 
 ## Reproducing the TripoSR character
 
-Prepare the local frontal shape and its optional calibrated color files using [the TripoSR instructions](../tripo_clay/README.md). The commands below assume the classroom project’s Python environment and private images are present.
+Prepare the local frontal shape and its optional calibrated color files using [the TripoSR instructions](../archive/tripo_clay/README.md). The commands below assume the classroom project’s Python environment and private images are present.
 
 ```powershell
 $sourceDir = 'assets/likeness/private/triposr/front'

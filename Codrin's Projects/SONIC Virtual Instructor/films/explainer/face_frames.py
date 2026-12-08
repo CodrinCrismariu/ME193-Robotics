@@ -1,10 +1,10 @@
 """Render the professor's 3D face (runs/uno-face/web/professor.glb) lip-syncing each narration beat, as JPEG frames.
 
 Uses the same portrait scene, camera, lights and audio-driven mouth timeline as the live page and record_simulation.
-Run from the repo root after film_manim.narrate:
+Run from the repo root after films.explainer.narrate:
 
-    .venv/Scripts/python -m film_manim.face_frames OUT_DIR [beat ...]     # per-beat mouth frames (first pass)
-    .venv/Scripts/python -m film_manim.face_frames OUT_DIR --track        # whole-film track, needs audio/film_clock.json
+    .venv/Scripts/python -m films.explainer.face_frames OUT_DIR [beat ...]     # per-beat mouth frames (first pass)
+    .venv/Scripts/python -m films.explainer.face_frames OUT_DIR --track        # whole-film track, needs audio/film_clock.json
 
 Per-beat mode writes OUT_DIR/neutral.jpg and OUT_DIR/bN/0000.jpg ... at FPS frames per second of beat N's audio.
 Track mode writes OUT_DIR/track/00000.jpg ... on the film clock logged by the final-quality render: the mouth follows
@@ -68,7 +68,7 @@ def main():
         for b in beats:
             turn = scratch / f"turn{b}"
             turn.mkdir()
-            # The narration was synthesized from the registered professor reference (film_manim.narrate), so it is
+            # The narration was synthesized from the registered professor reference (films.explainer.narrate), so it is
             # tagged with that reference, as DisplayVoice does for live clips; the mouth model then accepts it.
             wav = turn / "voice.wav"
             shutil.copyfile(AUDIO / f"beat{b}.wav", wav)

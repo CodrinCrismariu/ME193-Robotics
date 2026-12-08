@@ -4,7 +4,7 @@ param(
     [string]$EchoWorker
 )
 $ErrorActionPreference = 'Stop'
-$project = $PSScriptRoot
+$project = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $project '.venv\Scripts\python.exe'
 $output = Join-Path $project 'runs\professor-action\presentation-rehearsal'
 $observer = 'http://127.0.0.1:8774/rehearsal/status'

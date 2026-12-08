@@ -1,4 +1,4 @@
-"""Word timestamps for the voiceover: python -m film_llm.transcribe  (repo .venv, HF_HUB_OFFLINE=1)."""
+"""Word timestamps for the voiceover: python -m films.llm_lora.transcribe  (repo .venv, HF_HUB_OFFLINE=1)."""
 import json
 from pathlib import Path
 
