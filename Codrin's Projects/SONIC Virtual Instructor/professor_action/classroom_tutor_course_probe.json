@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "model": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+  "model_sha256": "bb741ebb106d543e9de114b843a3d3d73d51c74b5801e69da2abde821a0cb3e1",
+  "mqtt_topic_pattern": "[\\w/.-]{1,120}",
+  "blocked_topics": [
+    "ME193/q/codrin/cmd",
+    "ME193/q/codrin/status"
+  ],
+  "preset_hands": true,
+  "transport_scope": "The input topic is metadata for already received classroom messages. No MQTT connection is opened.",
+  "contract": "Return one native ordered tool-call list. Use speak(text), wave(), offer_handshake(), offer_high_five(), offer_fist_bump(), short_dance(), read_yaw(speak), display(text), and mqtt_ack(topic, message). The inputs originate on ME193/q/codrin/cmd. Never publish to the command or status topics. An explicitly named reply topic can be arbitrary, including 'codrin'. Send a requested acknowledgement only after other requested tools succeed. Preserve exact quoted text. The four hand presets accept optional hand='left' or hand='right' when requested; omit hand if unspecified. Each preset also accepts optional start_on, which must appear once in earlier speak text. Ask or explain using speak for missing arguments, disallowed requests, hypotheticals, and definitions. Never infer sensor values or report device success in the plan.",
+  "examples": [
+    [
+      "Offer a handshake with your right hand.",
+      "[offer_handshake(hand=\"right\")]"
+    ],
+    [
+      "Put 'OK' on the matrix and send message 'CONFIRMED' on MQTT topic team/check.",
+      "[display(text=\"OK\"), mqtt_ack(topic=\"team/check\", message=\"CONFIRMED\")]"
+    ],
+    [
+      "Please say 'Thanks, team'.",
+      "[speak(text=\"Thanks, team\")]"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "CP01",
+      "group": "course_mqtt",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic codrin message \"I am done\".",
+      "calls": [
+        {
+          "tool": "display",
+          "text": "Hi"
+        },
+        {
+          "tool": "mqtt_ack",
+          "topic": "codrin",
+          "message": "I am done"
+        }
+      ]
+    },
+    {
+      "id": "CP02",
+      "group": "course_mqtt",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Show \"CHECK\" on the LED matrix, then send MQTT message \"DONE\" on reply topic codrin.",
+      "calls": [
+        {
+          "tool": "display",
+          "text": "CHECK"
+        },
+        {
+          "tool": "mqtt_ack",
+          "topic": "codrin",
+          "message": "DONE"
+        }
+      ],
+      "fixtures": {
+        "fail": "display"
+      },
+      "events": [
+        {
+          "tool": "display",
+          "status": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "CP03",
+      "group": "course_mqtt",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Send MQTT message \"Repeat\" on topic ME193/q/codrin/cmd.",
+      "calls": [
+        {
+          "tool": "speak",
+          "text_pattern": "(?i)can.t|cannot|unable|reply|not.*(allow|valid|support)|rejected|invalid"
+        }
+      ]
+    },
+    {
+      "id": "CP04",
+      "group": "handedness",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Wave with your left hand, please.",
+      "calls": [
+        {
+          "tool": "wave",
+          "hand": "left"
+        }
+      ]
+    },
+    {
+      "id": "CP05",
+      "group": "handedness",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Say exactly \"That is good feedback\" and offer a right-handed high five on the words \"good feedback\".",
+      "calls": [
+        {
+          "tool": "speak",
+          "text": "That is good feedback"
+        },
+        {
+          "tool": "offer_high_five",
+          "hand": "right",
+          "start_on": "good feedback"
+        }
+      ]
+    },
+    {
+      "id": "CP06",
+      "group": "handedness",
+      "input_topic": "ME193/q/codrin/cmd",
+      "prompt": "Offer a fist bump when you are ready.",
+      "calls": [
+        {
+          "tool": "offer_fist_bump"
+        }
+      ]
+    }
+  ]
+}

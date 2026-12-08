@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 instructor</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101d21;color:#f1f5ef;font:18px/1.45 system-ui,sans-serif}
+main{max-width:1150px;margin:4vh auto;padding:0 3vw}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:.4em 0}
+article{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(240px,1fr);gap:2rem;margin-top:1.5rem}
+figure{margin:0}img{width:100%;aspect-ratio:660/570;object-fit:cover;background:#1a2d32;border-radius:8px}
+dl{margin:0}dt,figcaption{font-size:.85rem;color:#afc6c8}dd{margin:0 0 1em;overflow-wrap:anywhere}dd:first-of-type{color:#a8e7c5}
+@media(max-width:720px){article{grid-template-columns:1fr}main{margin:1rem auto}}
+</style></head><body><main><h1>Unitree G1 instructor</h1>
+<article><figure><img id="robot" alt="G1 joint and IMU feedback"><figcaption id="link">Waiting for the G1 interface</figcaption></figure>
+<dl><dt>Uno Q</dt><dd id="board">Connecting</dd><dt>Motion source</dt><dd id="motion">Waiting</dd>
+<dt>Request from the phone</dt><dd id="request">Waiting for a question</dd><dt>Tutor response</dt><dd id="response">—</dd>
+<dt>SONIC timing · 20 ms target</dt><dd id="timing">—</dd><dt>Motor output</dt><dd id="output">—</dd><dt>Base IMU heading</dt><dd id="heading">—</dd><dt>Base tilt from vertical</dt><dd id="tilt">—</dd></dl></article></main>
+<script>
+const el=id=>document.getElementById(id), image=el('robot');
+function loadFrame(){image.src='/robot.jpg?t='+Date.now()}
+image.onload=()=>setTimeout(loadFrame,100);image.onerror=()=>setTimeout(loadFrame,350);loadFrame();
+async function update(){
+ try{
+  const res=await fetch('/rehearsal/status',{cache:'no-store'});if(!res.ok)throw Error();
+  const s=await res.json();el('board').textContent=(s.tutor_ready?'Connected':'Connecting')+' · '+s.state;
+  el('motion').textContent=({speech:'Learned body language',preset:'Recorded preset',listening:'Listening posture'})[s.owner]||s.owner;
+  el('request').textContent=s.decision?.request||'Waiting for a question';
+  el('response').textContent=s.error||s.reply||'—';el('timing').textContent=!s.output.engaged||s.interval_p95_ms==null?'—':s.interval_p95_ms+' ms (recent p95)';
+  const o=s.output,g=s.ground;
+  if(s.interface.name==='sim'){
+    const feet=g?.normal_forces_n.map((f,i)=>f>1?['left','right'][i]:null).filter(Boolean)||[];
+    el('link').textContent=g?'MuJoCo world pose · '+(g.support?'Startup support engaged':'Startup support released')+' · '+
+      (feet.length===2?'Both feet on the floor':feet.length===1?feet[0]+' foot on the floor':'No loaded foot contact'):
+      'Waiting for live MuJoCo ground contact';
+  }else{
+    el('link').textContent=s.interface.endpoint+' feedback on '+s.interface.name+' · joint angles and base IMU. The rendered base position is fixed.';
+  }
+  const fault=({stale_feedback:'Motor feedback gap',stale_target:'Expired SONIC target'})[o.fault];
+  const recovery=s.recovery||{};
+  const reset=recovery.last_reset;
+  const restored=reset&&o.engaged&&recovery.stage==='ready'&&recovery.generation>reset.generation;
+  const reason=reset?({stale_feedback:'feedback gap',stale_target:'expired target'})[reset.fault]||reset.fault:'';
+  const history=reset?((restored?'Recovered from ':'Last stop: ')+reason+
+    (reset.age_ms==null?'':' ('+reset.age_ms.toFixed(1)+' ms)')+' at '+new Date(reset.time_unix*1000).toLocaleTimeString()):'';
+  const stopped=s.interface.name==='sim'&&['fault','disarmed','stopped'].includes(o.state);
+  const help=recovery.stage==='resetting virtual G1'?'Restoring the virtual G1 upright':
+    recovery.stage?.startsWith('supported standby')?recovery.stage:
+    stopped?'Open Start Classroom Rehearsal on the laptop to restart the simulated G1.':'';
+  const check=o.standby_rate;
+  const rate=check&&['idle','pending'].includes(o.state)?
+    (check.passed?'50 Hz standby check passed':('50 Hz standby check '+check.completed_frames+'/'+check.required_frames))+
+    (check.measured_hz==null?'':' ('+check.measured_hz.toFixed(2)+' Hz)'):'';
+  el('output').textContent=[o.receive_only?'Receive-only':(o.engaged?'Engaged':o.state),fault?fault+' ('+o.fault_age_ms.toFixed(1)+' ms)':o.fault,o.feedback_ready?'Receiving feedback':'Waiting for feedback',rate,help,history].filter(Boolean).join(' · ');
+  el('heading').textContent=o.feedback_ready && o.heading_deg!=null?o.heading_deg.toFixed(1)+'°':'—';
+  el('tilt').textContent=o.feedback_ready && o.base_tilt_deg!=null?o.base_tilt_deg.toFixed(1)+'°':'—';
+ }catch{el('board').textContent='Observer disconnected';for(const id of ['output','heading','tilt','timing'])el(id).textContent='—'}
+ setTimeout(update,500)
+}update();
+</script></body></html>

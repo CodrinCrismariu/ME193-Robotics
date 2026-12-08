@@ -1,0 +1,4 @@
+numpy>=1.24,<3
+paho-mqtt==2.1.0
+tokenizers==0.19.1
+

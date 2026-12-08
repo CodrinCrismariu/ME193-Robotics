@@ -1,0 +1,16 @@
+[Unit]
+Description=SONIC Virtual Instructor voice, tablet face and motion references
+After=network.target
+
+[Service]
+WorkingDirectory=%h/sonic-instructor
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=2
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-%h/sonic-instructor/settings.env
+ExecStart=%h/sonic-instructor/.venv/bin/python -m head_display.service --host 0.0.0.0 --port 8088 --mqtt
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=default.target

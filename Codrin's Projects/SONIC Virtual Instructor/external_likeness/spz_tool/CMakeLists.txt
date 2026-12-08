@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(instructor_splats LANGUAGES C CXX)
+
+set(NIANTIC_SPZ "${CMAKE_CURRENT_SOURCE_DIR}/../../assets/tools/niantic-spz" CACHE PATH "Checked-out Niantic SPZ source")
+if(NOT EXISTS "${NIANTIC_SPZ}/src/cc/load-spz.h")
+    message(FATAL_ERROR "Set NIANTIC_SPZ to the checkout specified in SPLATS.md")
+endif()
+set(SPZ_BUILD_EXTENSIONS ON CACHE BOOL "" FORCE)
+set(SPZ_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${NIANTIC_SPZ}" niantic-spz EXCLUDE_FROM_ALL)
+add_executable(instructor_splats convert.cpp)
+target_compile_features(instructor_splats PRIVATE cxx_std_17)
+target_link_libraries(instructor_splats PRIVATE spz::spz)

@@ -1,0 +1,30 @@
+# Three reconstructions speaking on the same Unitree G1
+
+The 8.56-second lesson compares DA3-Base, TripoSR and World Labs Atlas Viewfinder with local depth fusion. Each head speaks the same newly synthesized explanation of encoder feedback on the simulated G1. All three use the same waveform, learned facial expression and gaze curves, jaw envelope, body performance, camera and lighting. The 215 pictures span 0 through 8.56 seconds at 25 frames per second. The final picture holds to 8.60 seconds in the MP4. [Watch the matched comparison](../runs/phrasing-review/retarget/da3-base-g1/three-engine-speaking.mp4) Â· [Inspect three moments at full size](../runs/phrasing-review/retarget/da3-base-g1/matched-speaking-stills.jpg)
+
+At 0.68 seconds, a hand rises beside the face. At 2.52 seconds, the mouths are widest. At 6.68 seconds, the DA3 mouth reaches its narrowest measured opening. DA3 renders the painted iris and folds around the eye distinctly. TripoSR has a taller hair mass in this camera, and Atlas renders a softer brow and temple. The DA3 temple shows ridges in profile, and the lower lip edge can look uneven during a wide vowel. The three rows expose these differences across three actual head poses. [DA3 in close-up with audio](../runs/phrasing-review/retarget/da3-base-g1/speaking-closeup.mp4) Â· [Frontal, oblique, profile and rear stills](../assets/likeness/private/da3-head/base/fixed-uv/final/matched-engine-orbits.jpg)
+
+## How much the face actually moves
+
+Each lip range uses corresponding pairs of edge points across the 215 poses and reports the lowest and highest median separation. For each eye, a point on the painted ocular surface was tracked relative to the moving head. All values are simulated physical distances. The meshes differ in lip topology and head dimensions.
+
+| Reconstruction | Lip opening (mm) | Left eye point excursion (mm) | Right eye point excursion (mm) |
+| --- | ---: | ---: | ---: |
+| DA3-Base, nine illustrated views | 3.13â€“13.16 | 3.25 | 4.16 |
+| TripoSR, lip-continuity binding | 3.35â€“14.08 | 3.47 | 4.47 |
+| Atlas Viewfinder with local depth fusion | 3.54â€“14.89 | 3.27 | 4.32 |
+
+In DA3, the jaw rotates through 7.83 degrees and each eye rotates through about 23.30 degrees. Thirty-three corresponding lip-edge pairs supplied its opening measurements. Phoneme timing and viewer recognition require separate evaluation. [DA3 surface measurement](../runs/phrasing-review/retarget/da3-base-g1/face-deformation.json) Â· [TripoSR surface measurement](../runs/phrasing-review/retarget/tripo-lip-continuity/face-deformation.json) Â· [Atlas surface measurement](../runs/phrasing-review/retarget/atlas-viewfinder-g1/face-deformation.json)
+
+## Where the eyelid rig falls short
+
+The feedback take's maximum learned left and right blink controls were 0.0026 and 0.0020 on a zero-to-one scale. A separate generated answer about an IMU contains a strong blink at 3.43 seconds. Its DA3 eye openings narrow from 9.41 to 7.97 mm on the left and from 8.87 to 7.44 mm on the right. Much of each iris stays visible. These distances are the vertical components between eye-rim landmarks in the head frame. [Original DA3 blink, three consecutive phases](../runs/phrasing-review/retarget/da3-base-g1/imu-blink-inspection.jpg) Â· [Time and landmark measurements](../runs/phrasing-review/retarget/da3-base-g1/imu-blink.json)
+
+A separate rendering experiment adds thin modeled eyelids fitted to the measured opening and colors them from the original frontal drawing. The existing learned blink drives both lids. The experimental left and right centers go from 9.51 and 9.42 mm apart to 0.27 mm overlap and 0.38 mm apart, then reopen to 9.60 and 9.52 mm. Both irises become covered in the rendered peak frame. The experimental surfaces show a fine crease at closure. They appear only in the separate blink test. [Supplemental eyelid test](../runs/phrasing-review/retarget/da3-base-g1/experimental-lids/imu-blink-inspection.jpg) Â· [Supplemental rim measurements](../runs/phrasing-review/retarget/da3-base-g1/experimental-lids/imu-blink.json)
+
+## Geometry and playback verification
+
+The portable DA3 G1 retains all 177,542 source head triangles, with a maximum corner difference of 0.0000653 mm after registration. Its embedded 3,072 Ã— 3,072 RGB image matches the source material pixel for pixel. Every original triangle corner retains its exact UV after the coordinate convention conversion. The GLB embeds the complete 24 kHz, 205,440-sample original synthesized recording. Khronos validation returned zero errors and zero warnings. Offline Chromium successfully opened the embedded inspector, played the synchronized answer, sought to seven seconds and switched to full body and standalone geometry. [Portable speaking G1](../runs/phrasing-review/retarget/da3-base-g1/instructor.glb) Â· [Offline interactive inspector](../runs/phrasing-review/retarget/da3-base-g1/inspect.html) Â· [Geometry check](../runs/phrasing-review/retarget/da3-base-g1/generator-identity.json) Â· [UV, waveform and motion check](../runs/phrasing-review/retarget/da3-base-g1/portable-speech-validation.json) Â· [glTF validation](../runs/phrasing-review/retarget/da3-base-g1/khronos.json)
+
+The standalone geometry test used a separately drawn reference angle. DA3 reached 0.947 silhouette intersection-over-union above the chin and TripoSR reached 0.849. DA3's fixed texture achieved a slightly higher eye-region SSIM against that drawing, at 0.366 versus 0.349 for textured TripoSR. Whole-face SSIM was 0.547 for DA3 and 0.553 for textured TripoSR. Each method had its own estimated evaluation camera. These comparisons evaluate the character design on one independent illustration. Human likeness and speech naturalness still need direct evaluation. [Held-out outline measurements](../assets/likeness/private/da3-head/base/heldout-evaluation.json) Â· [Material comparison on the independent illustration](../assets/likeness/private/da3-head/base/fixed-uv/final/appearance-evaluation.json)
+

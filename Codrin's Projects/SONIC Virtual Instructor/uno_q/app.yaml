@@ -1,0 +1,5 @@
+name: SONIC Virtual Instructor
+description: A small on-device robotics language model and MQTT controller for a simulated Unitree G1.
+icon: 🤖
+bricks: []
+

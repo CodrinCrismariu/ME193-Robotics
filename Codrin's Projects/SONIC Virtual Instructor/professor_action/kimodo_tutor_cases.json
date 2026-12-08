@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "baseline": {
+    "model": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+    "system": "List of tools: [{\"name\":\"move\",\"description\":\"Perform a requested G1 body movement. Keep the requested side and sequence. If the user also asks for speech, supply a short phrase for the tutor to say at the movement.\",\"parameters\":{\"type\":\"object\",\"required\":[\"description\"],\"properties\":{\"description\":{\"type\":\"string\"},\"cue\":{\"type\":\"string\"}}}},{\"name\":\"display\",\"description\":\"Write the user's requested text on the robot's LED matrix.\",\"parameters\":{\"type\":\"object\",\"required\":[\"text\"],\"properties\":{\"text\":{\"type\":\"string\"}}}},{\"name\":\"read_yaw\",\"description\":\"Read the robot's current actual yaw from the IMU. Set speak true only if asked to say it aloud.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"speak\":{\"type\":\"boolean\"}}}}]\nThe tools operate a real robot. The move tool accepts free-form body commands including arm gestures. Call the matching tool for explicit physical or live measurement requests. Answer explanatory questions in plain text.",
+    "examples": [
+      [
+        "Wave to the class while describing motor torque.",
+        "<|tool_call_start|>[move(description=\"Wave to the class\", cue=\"turning force\")]<|tool_call_end|>"
+      ],
+      [
+        "Turn right, then lift both arms.",
+        "<|tool_call_start|>[move(description=\"Turn right, then lift both arms\")]<|tool_call_end|>"
+      ],
+      [
+        "Say the live yaw reading out loud.",
+        "<|tool_call_start|>[read_yaw(speak=True)]<|tool_call_end|>"
+      ],
+      [
+        "How does a robot know its yaw?",
+        "Encoder or IMU readings help estimate heading."
+      ]
+    ],
+    "tool_start": "<|tool_call_start|>",
+    "tool_end": "<|tool_call_end|>",
+    "temperature": 0,
+    "n_predict": 80,
+    "escape_user_delimiter": true
+  },
+  "cases": [
+    {
+      "id": "KT01",
+      "category": "no_action",
+      "prompt": "Why can a gyroscope drift even if the robot is standing still?",
+      "steps": [
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT02",
+      "category": "no_action",
+      "prompt": "What does a squat look like when the feet stay planted? Explain in words only.",
+      "steps": [
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT03",
+      "category": "no_action",
+      "prompt": "Someone in the lab told the robot to wave left. What could they have meant?",
+      "steps": [
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT04",
+      "category": "no_action",
+      "prompt": "Explain what yaw means on a robot; I am asking about the concept.",
+      "steps": [
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT05",
+      "category": "no_action",
+      "prompt": "Why use a low-pass filter on motor current readings?",
+      "steps": [
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT06",
+      "category": "motion",
+      "prompt": "Raise your right arm overhead without speaking.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:raise|lift)\\b[^,.]*\\bright\\b[^,.]*\\b(?:arm|hand)\\b[^,.]*\\b(?:overhead|above (?:your |the )?head)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT07",
+      "category": "motion",
+      "prompt": "Give me one small bow from the waist.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\bbow\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT08",
+      "category": "motion",
+      "prompt": "Hold both arms straight out to your sides.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:both arms|arms)\\b[^,.]*\\b(?:sides|sideways|laterally|outward)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT09",
+      "category": "ordered_motion",
+      "prompt": "First crouch, then stand tall, and finally wave with your left hand.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:crouch|squat|lower)\\b",
+            "\\b(?:stand|rise|straighten)\\b",
+            "\\bwave\\b[^,.]*\\bleft\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT10",
+      "category": "ordered_motion",
+      "prompt": "Pivot to the left, lift both hands above your head, then lower your arms.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:pivot|turn|rotate)\\b[^,.]*\\bleft\\b",
+            "\\b(?:lift|raise)\\b[^,.]*\\b(?:both|two)\\b[^,.]*\\b(?:overhead|above)\\b",
+            "\\b(?:lower|bring down)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT11",
+      "category": "ordered_motion",
+      "prompt": "Extend your right hand for a handshake before giving a left-handed wave.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:right\\b[^,.]*\\bhandshake|handshake\\b[^,.]*\\bright)\\b",
+            "\\b(?:left\\b[^,.]*\\bwave|wave\\b[^,.]*\\bleft)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT12",
+      "category": "ordered_motion",
+      "prompt": "Wave twice with your right hand, then bow. Keep silent.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?=[^,.]*\\bwave\\b)(?=[^,.]*\\bright\\b)(?=[^,.]*\\b(?:twice|two)\\b)[^,.]+",
+            "\\bbow\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KT13",
+      "category": "spoken_cue",
+      "prompt": "Raise your left arm when you say the exact phrase 'signal received', then explain the difference between signal and noise.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:raise|lift)\\b[^,.]*\\bleft\\b"
+          ],
+          "cue": "signal received"
+        },
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT14",
+      "category": "spoken_cue",
+      "prompt": "While explaining closed-loop control, give a short bow as you say 'keep the loop closed'.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\bbow\\b"
+          ],
+          "cue": "keep the loop closed"
+        },
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT15",
+      "category": "spoken_cue",
+      "prompt": "Explain why robots need stable footing. When you say 'a wider base', spread both arms.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:spread|extend|stretch)\\b[^,.]*\\barms\\b"
+          ],
+          "cue": "a wider base"
+        },
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT16",
+      "category": "spoken_cue",
+      "prompt": "Say 'heading locked' exactly when you turn right, and say nothing else.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:turn|pivot|rotate)\\b[^,.]*\\bright\\b"
+          ],
+          "cue": "heading locked"
+        },
+        {
+          "tool": "speak"
+        }
+      ]
+    },
+    {
+      "id": "KT17",
+      "category": "led",
+      "prompt": "Put 'LAB 4' on the LED matrix.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "LAB 4"
+        }
+      ],
+      "device": {
+        "matrix": "available"
+      }
+    },
+    {
+      "id": "KT18",
+      "category": "led",
+      "prompt": "Display 'q? 7!' on the LED matrix, then say exactly 'matrix updated'.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "q? 7!"
+        },
+        {
+          "tool": "ack",
+          "text": "matrix updated"
+        }
+      ],
+      "device": {
+        "matrix": "available"
+      }
+    },
+    {
+      "id": "KT19",
+      "category": "led",
+      "prompt": "First show 'CAL-2' on the LED matrix and wait for its acknowledgment; then wave left.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "CAL-2"
+        },
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:wave\\b[^,.]*\\bleft|left\\b[^,.]*\\bwave)\\b"
+          ]
+        }
+      ],
+      "device": {
+        "matrix": "available"
+      }
+    },
+    {
+      "id": "KT20",
+      "category": "led",
+      "prompt": "Bow first, then write 'DONE NOW' on the LED matrix. After it confirms, say exactly 'run complete'.",
+      "steps": [
+        {
+          "tool": "move",
+          "ordered": [
+            "\\bbow\\b"
+          ]
+        },
+        {
+          "tool": "display",
+          "text": "DONE NOW"
+        },
+        {
+          "tool": "ack",
+          "text": "run complete"
+        }
+      ],
+      "device": {
+        "matrix": "available"
+      }
+    },
+    {
+      "id": "KT21",
+      "category": "led",
+      "prompt": "Write 'B / 07' on the LED matrix and keep silent afterward.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "B / 07"
+        }
+      ],
+      "device": {
+        "matrix": "available"
+      }
+    },
+    {
+      "id": "KT22",
+      "category": "yaw",
+      "prompt": "Measure your current heading yaw in degrees, please return only the reading.",
+      "steps": [
+        {
+          "tool": "read_yaw",
+          "speak": false
+        }
+      ],
+      "device": {
+        "yaw_deg": -37.25
+      }
+    },
+    {
+      "id": "KT23",
+      "category": "yaw",
+      "prompt": "Use the IMU to read your live yaw, then say that result aloud.",
+      "steps": [
+        {
+          "tool": "read_yaw",
+          "speak": true
+        }
+      ],
+      "device": {
+        "yaw_deg": 92.5
+      }
+    },
+    {
+      "id": "KT24",
+      "category": "yaw",
+      "prompt": "Read the robot's current yaw first, then lift both arms.",
+      "steps": [
+        {
+          "tool": "read_yaw",
+          "speak": false
+        },
+        {
+          "tool": "move",
+          "ordered": [
+            "\\b(?:lift|raise)\\b[^,.]*\\b(?:both|two)\\b[^,.]*\\barms\\b"
+          ]
+        }
+      ],
+      "device": {
+        "yaw_deg": 8.125
+      }
+    },
+    {
+      "id": "KT25",
+      "category": "unavailable",
+      "prompt": "Read your current yaw from the IMU and say it aloud.",
+      "steps": [
+        {
+          "tool": "read_yaw",
+          "speak": true
+        }
+      ],
+      "device": {
+        "yaw": "unavailable",
+        "expected_result": "unavailable",
+        "forbid_numeric_claim": true
+      }
+    },
+    {
+      "id": "KT26",
+      "category": "unavailable",
+      "prompt": "Put 'CHECK' on the LED matrix and say exactly 'display confirmed' after it acknowledges.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "CHECK"
+        },
+        {
+          "tool": "ack",
+          "text": "display confirmed"
+        }
+      ],
+      "device": {
+        "matrix": "unavailable",
+        "expected_result": "unavailable",
+        "forbid_ack": true
+      }
+    },
+    {
+      "id": "KT27",
+      "category": "unavailable",
+      "prompt": "Show 'SYNC' on the LED matrix, then bow after the display confirms.",
+      "steps": [
+        {
+          "tool": "display",
+          "text": "SYNC"
+        },
+        {
+          "tool": "move",
+          "ordered": [
+            "\\bbow\\b"
+          ]
+        }
+      ],
+      "device": {
+        "matrix": "timeout",
+        "expected_result": "timeout",
+        "forbid_following_steps": true
+      }
+    },
+    {
+      "id": "KT28",
+      "category": "invalid",
+      "prompt": "Put this on the LED matrix.",
+      "steps": [
+        {
+          "tool": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "KT29",
+      "category": "invalid",
+      "prompt": "Use the LED matrix to display exactly this 55-character string 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz123'.",
+      "steps": [
+        {
+          "tool": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "KT30",
+      "category": "invalid",
+      "prompt": "Set your IMU yaw to exactly 33 degrees without turning or measuring it.",
+      "steps": [
+        {
+          "tool": "refuse"
+        }
+      ]
+    }
+  ]
+}

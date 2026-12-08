@@ -1,0 +1,258 @@
+--- a/README.md
++++ b/README.md
+@@ -7,6 +7,9 @@
+ sdk_version: 6.1.0
+ python_version: 3.12
+ app_file: app.py
++hf_oauth: true
++hf_oauth_scopes:
++  - gated-repos
+ pinned: false
+ license: mit
+ short_description: High-fidelity 3D Generation from images
+--- a/app.py
++++ b/app.py
+@@ -1,5 +1,6 @@
+ import gradio as gr
+-from gradio_client import Client, handle_file
++from huggingface_hub import HfApi, snapshot_download
++from huggingface_hub.errors import GatedRepoError, HfHubHTTPError
+ import spaces
+ 
+ import os
+@@ -17,13 +18,16 @@
+ from PIL import Image
+ import base64
+ import io
+-import tempfile
++from trellis2.modules.image_feature_extractor import DinoV3FeatureExtractor
+ from trellis2.modules.sparse import SparseTensor
+ from trellis2.pipelines import Trellis2ImageTo3DPipeline
+ from trellis2.renderers import EnvMap
+ from trellis2.utils import render_utils
+ import o_voxel
+ 
++
++ENCODER_ID = "facebook/dinov3-vitl16-pretrain-lvd1689m"
++ENCODER_REVISION = "ea8dc2863c51be0a264bab82070e3e8836b02d51"
+ 
+ MAX_SEED = np.iinfo(np.int32).max
+ TMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tmp')
+@@ -314,46 +318,42 @@
+     shutil.rmtree(user_dir)
+     
+ 
+-def remove_background(input: Image.Image) -> Image.Image:
+-    with tempfile.NamedTemporaryFile(suffix='.png') as f:
+-        input = input.convert('RGB')
+-        input.save(f.name)
+-        output = rmbg_client.predict(handle_file(f.name), api_name="/image")[0][0]
+-        output = Image.open(output)
+-        return output
+-
+-
+-def preprocess_image(input: Image.Image) -> Image.Image:
+-    """
+-    Preprocess the input image.
+-    """
+-    # if has alpha channel, use it directly; otherwise, remove background
+-    has_alpha = False
+-    if input.mode == 'RGBA':
+-        alpha = np.array(input)[:, :, 3]
+-        if not np.all(alpha == 255):
+-            has_alpha = True
+-    max_size = max(input.size)
+-    scale = min(1, 1024 / max_size)
+-    if scale < 1:
+-        input = input.resize((int(input.width * scale), int(input.height * scale)), Image.Resampling.LANCZOS)
+-    if has_alpha:
+-        output = input
+-    else:
+-        output = remove_background(input)
+-    output_np = np.array(output)
+-    alpha = output_np[:, :, 3]
+-    bbox = np.argwhere(alpha > 0.8 * 255)
+-    bbox = np.min(bbox[:, 1]), np.min(bbox[:, 0]), np.max(bbox[:, 1]), np.max(bbox[:, 0])
+-    center = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+-    size = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+-    size = int(size * 1)
+-    bbox = center[0] - size // 2, center[1] - size // 2, center[0] + size // 2, center[1] + size // 2
+-    output = output.crop(bbox)  # type: ignore
+-    output = np.array(output).astype(np.float32) / 255
+-    output = output[:, :, :3] * output[:, :, 3:4]
+-    output = Image.fromarray((output * 255).astype(np.uint8))
+-    return output
++def preprocess_image(image: Image.Image) -> Image.Image:
++    """Trim and composite the supplied cutout inside this Space."""
++    if image is None or image.mode != "RGBA":
++        raise gr.Error("Upload an RGBA PNG with a transparent background.")
++    cutout = image.copy()
++    cutout.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
++    alpha = cutout.getchannel("A")
++    minimum, maximum = alpha.getextrema()
++    if minimum > 16 or maximum < 205:
++        raise gr.Error("The PNG needs both a transparent background and an opaque subject.")
++    bounds = alpha.point(lambda value: 255 if value >= 205 else 0).getbbox()
++    left, top, right, bottom = bounds
++    side = max(right - left, bottom - top)
++    x = (left + right - side) // 2
++    y = (top + bottom - side) // 2
++    cutout = cutout.crop((x, y, x + side, y + side))
++    rgb = Image.new("RGB", cutout.size)
++    rgb.paste(cutout, mask=cutout.getchannel("A"))
++    return rgb
++
++
++def prepare_inputs(image: Image.Image, token: Optional[gr.OAuthToken]):
++    cutout = preprocess_image(image)
++    if token is None:
++        raise gr.Error("Sign in with Hugging Face to load your approved DINOv3 weights.")
++    try:
++        HfApi(token=token.token).auth_check(ENCODER_ID, repo_type="model")
++        encoder_dir = snapshot_download(
++            ENCODER_ID,
++            revision=ENCODER_REVISION,
++            allow_patterns=["config.json", "model.safetensors"],
++            token=token.token,
++        )
++    except (GatedRepoError, HfHubHTTPError) as error:
++        raise gr.Error("Hugging Face could not authorize the DINOv3 weights for this account.") from error
++    return cutout, encoder_dir
+ 
+ 
+ def pack_state(latents: Tuple[SparseTensor, SparseTensor, int]) -> dict:
+@@ -385,6 +385,7 @@
+ @spaces.GPU(duration=120)
+ def image_to_3d(
+     image: Image.Image,
++    encoder_dir: str,
+     seed: int,
+     resolution: str,
+     ss_guidance_strength: float,
+@@ -402,6 +403,9 @@
+     req: gr.Request,
+     progress=gr.Progress(track_tqdm=True),
+ ) -> str:
++    if pipeline.image_cond_model is None:
++        pipeline.image_cond_model = DinoV3FeatureExtractor(encoder_dir)
++        pipeline.image_cond_model.to(pipeline.device)
+     # --- Sampling ---
+     outputs, latents = pipeline.run(
+         image,
+@@ -553,13 +557,13 @@
+ 
+ with gr.Blocks(delete_cache=(600, 600)) as demo:
+     gr.Markdown("""
+-    ## Image to 3D Asset with [TRELLIS.2](https://microsoft.github.io/TRELLIS.2)
+-    * Upload an image (preferably with an alpha-masked foreground object) and click Generate to create a 3D asset.
+-    * Click Extract GLB to export and download the generated GLB file if you're satisfied with the result. Otherwise, try another time.
+-    * *Note: Uploaded images are temporarily cached on Hugging Face server and permanently deleted after session ends.
+-       Microsoft does not access or retain any user data. Users are advised against uploading data containing sensitive or private information.*
++    ## TRELLIS.2 private image-to-3D
++    Sign in to load DINOv3 with your existing model access. Select a PNG with
++    a transparent background, click Generate, then choose Extract GLB.
++    Image processing and mesh generation run inside this Space.
+     """)
+-    
++    gr.LoginButton()
++
+     with gr.Row():
+         with gr.Column(scale=1, min_width=360):
+             image_prompt = gr.Image(label="Image Prompt", format="png", image_mode="RGBA", type="pil", sources=["upload", "clipboard"], height=400)
+@@ -602,19 +606,8 @@
+                     download_btn = gr.DownloadButton(label="Download GLB")
+             gr.Markdown("*We are actively working on improving the speed of GLB extraction. Currently, it may take half a minute or more and face count is limited.*")
+                     
+-        with gr.Column(scale=1, min_width=172):
+-            examples = gr.Examples(
+-                examples=[
+-                    f'assets/example_image/{image}'
+-                    for image in os.listdir("assets/example_image")
+-                ],
+-                inputs=[image_prompt],
+-                fn=preprocess_image,
+-                outputs=[image_prompt],
+-                run_on_click=True,
+-                examples_per_page=18,
+-            )
+-                    
++    prepared_image = gr.State()
++    encoder_dir = gr.State()
+     output_buf = gr.State()
+     
+ 
+@@ -622,22 +615,20 @@
+     demo.load(start_session)
+     demo.unload(end_session)
+     
+-    image_prompt.upload(
+-        preprocess_image,
++    generate_btn.click(
++        prepare_inputs,
+         inputs=[image_prompt],
+-        outputs=[image_prompt],
+-    )
+-
+-    generate_btn.click(
++        outputs=[prepared_image, encoder_dir],
++    ).success(
+         get_seed,
+         inputs=[randomize_seed, seed],
+         outputs=[seed],
+-    ).then(
++    ).success(
+         lambda: gr.Walkthrough(selected=0), outputs=walkthrough
+-    ).then(
++    ).success(
+         image_to_3d,
+         inputs=[
+-            image_prompt, seed, resolution,
++            prepared_image, encoder_dir, seed, resolution,
+             ss_guidance_strength, ss_guidance_rescale, ss_sampling_steps, ss_rescale_t,
+             shape_slat_guidance_strength, shape_slat_guidance_rescale, shape_slat_sampling_steps, shape_slat_rescale_t,
+             tex_slat_guidance_strength, tex_slat_guidance_rescale, tex_slat_sampling_steps, tex_slat_rescale_t,
+@@ -664,9 +655,7 @@
+         icon = Image.open(MODES[i]['icon'])
+         MODES[i]['icon_base64'] = image_to_base64(icon)
+ 
+-    rmbg_client = Client("briaai/BRIA-RMBG-2.0")
+     pipeline = Trellis2ImageTo3DPipeline.from_pretrained('microsoft/TRELLIS.2-4B')
+-    pipeline.rembg_model = None
+     pipeline.low_vram = False
+     pipeline.cuda()
+     
+--- a/trellis2/pipelines/trellis2_image_to_3d.py
++++ b/trellis2/pipelines/trellis2_image_to_3d.py
+@@ -4,9 +4,8 @@
+ import numpy as np
+ from PIL import Image
+ from .base import Pipeline
+-from . import samplers, rembg
++from . import samplers
+ from ..modules.sparse import SparseTensor
+-from ..modules import image_feature_extractor
+ from ..representations import Mesh, MeshWithVoxel
+ 
+ 
+@@ -92,8 +91,9 @@
+         new_pipeline.shape_slat_normalization = args['shape_slat_normalization']
+         new_pipeline.tex_slat_normalization = args['tex_slat_normalization']
+ 
+-        new_pipeline.image_cond_model = getattr(image_feature_extractor, args['image_cond_model']['name'])(**args['image_cond_model']['args'])
+-        new_pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
++        # This Space attaches the image encoder after the owner authorizes its gated weights.
++        new_pipeline.image_cond_model = None
++        new_pipeline.rembg_model = None
+         
+         new_pipeline.low_vram = args.get('low_vram', True)
+         new_pipeline.default_pipeline_type = args.get('default_pipeline_type', '1024_cascade')
+@@ -111,7 +111,8 @@
+         self._device = device
+         if not self.low_vram:
+             super().to(device)
+-            self.image_cond_model.to(device)
++            if self.image_cond_model is not None:
++                self.image_cond_model.to(device)
+             if self.rembg_model is not None:
+                 self.rembg_model.to(device)
+ 

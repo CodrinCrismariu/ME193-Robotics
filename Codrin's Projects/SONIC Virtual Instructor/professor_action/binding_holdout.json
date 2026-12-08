@@ -1,0 +1,50 @@
+{
+  "bind-shoulder-left-cross": [
+    "Using the hand on your left, reach across and tap your right shoulder.",
+    [
+      "left",
+      "shoulder",
+      "right",
+      "near"
+    ]
+  ],
+  "bind-shoulder-right-cross": [
+    "Your left shoulder is the place to touch. Use the palm of your right hand.",
+    [
+      "right",
+      "shoulder",
+      "left",
+      "near"
+    ]
+  ],
+  "bind-knee-left-cross": [
+    "With the palm of your left hand, touch the knee on the other side.",
+    [
+      "left",
+      "knee",
+      "right",
+      "near"
+    ]
+  ],
+  "bind-pelvis-back": [
+    "Join your palms at your waist, but keep them behind you.",
+    [
+      "both",
+      "pelvis",
+      "mid",
+      "back"
+    ]
+  ],
+  "bind-ordinary": [
+    "Why does a higher gear ratio increase the torque at the axle?",
+    "speech"
+  ],
+  "bind-no-demo": [
+    "Explain what touching the right shoulder with the left hand looks like. Please keep your hands still.",
+    "speech"
+  ],
+  "bind-legacy": [
+    "Give me a little wave with your left hand before you answer.",
+    "legacy"
+  ]
+}

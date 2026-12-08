@@ -1,0 +1,4 @@
+version: 1
+bundleID: org.sonicinstructor.professor
+infoPath: Professor/Info.plist
+

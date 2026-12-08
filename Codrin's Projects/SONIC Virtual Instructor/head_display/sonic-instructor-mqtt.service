@@ -1,0 +1,13 @@
+[Unit]
+Description=SONIC instructor MQTT and LED matrix
+
+[Service]
+WorkingDirectory=%h/.local/share/sonic-board-io
+ExecStart=%h/sonic-instructor/.venv/bin/python -u -B -m head_display.board_io
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

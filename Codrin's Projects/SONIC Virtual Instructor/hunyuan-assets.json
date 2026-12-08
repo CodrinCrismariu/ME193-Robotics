@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://huggingface.co/tencent/Hunyuan3D-2mv/resolve/3a761b539b29fe4ff64714813aa9560fd66f5de0/hunyuan3d-dit-v2-mv-turbo/config.yaml",
+    "local": "worldmodel/hunyuan-weights/hunyuan3d-dit-v2-mv-turbo/config.yaml",
+    "size": 1667,
+    "git": "9d36691622a301b7962d11107e6e032ee411315d"
+  },
+  {
+    "url": "https://huggingface.co/tencent/Hunyuan3D-2mv/resolve/3a761b539b29fe4ff64714813aa9560fd66f5de0/hunyuan3d-dit-v2-mv-turbo/model.fp16.safetensors",
+    "local": "worldmodel/hunyuan-weights/hunyuan3d-dit-v2-mv-turbo/model.fp16.safetensors",
+    "size": 4930777530,
+    "sha256": "172d7a989b99f66af760da0080d8c6f6350c72609536cf0c55b87a4afa574e45"
+  }
+]

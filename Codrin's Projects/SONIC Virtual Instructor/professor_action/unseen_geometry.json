@@ -1,0 +1,41 @@
+{
+  "scope": "Candidate action families selected before giving the frozen model the prompts; screened over all 715 project fine-tuning source tracks. A transfer benchmark cannot establish what upstream pretrained models saw.",
+  "hold_seconds": 0.28,
+  "objectives": {
+    "behind": "Both palm centers are at least 6 cm behind the pelvis, within 14 cm of one another, and between 6 cm below and 18 cm above the pelvis origin.",
+    "knee": "The left palm is within 10 cm of the right knee, across the torso midline, with the other palm at least 12 cm from the same knee.",
+    "crown": "Both palm centers are above the head center by at least 7 cm, within 11 cm of the crown and within 18 cm of one another."
+  },
+  "families": {
+    "behind": {
+      "aliases": [
+        "(?:hands|palms|wrists).{0,34}behind.{0,16}(?:back|body|waist)",
+        "clasp.{0,35}behind"
+      ],
+      "prompts": [
+        "Bring both hands together behind your lower back and hold them there.",
+        "Clasp your hands behind your waist for a moment."
+      ]
+    },
+    "knee": {
+      "aliases": [
+        "(?:hand|palm|fingers).{0,34}(?:opposite|right) knee",
+        "(?:touch|tap).{0,18}knee"
+      ],
+      "prompts": [
+        "Touch your right knee with your left hand and hold it there.",
+        "Bend down and reach across to your right knee with your left palm."
+      ]
+    },
+    "crown": {
+      "aliases": [
+        "(?:hands|palms).{0,30}(?:top of|on|onto|on top of).{0,15}(?:head|crown)",
+        "(?:touch|cover).{0,22}(?:crown|top of.{0,8}head)"
+      ],
+      "prompts": [
+        "Place both palms on top of your head.",
+        "Rest both hands on the crown of your head for a moment."
+      ]
+    }
+  }
+}

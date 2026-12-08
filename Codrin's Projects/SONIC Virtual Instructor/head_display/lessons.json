@@ -1,0 +1,13 @@
+[
+  {
+    "subject": "quantum mechanics",
+    "aliases": [
+      "quantum mechanics",
+      "quantum physics",
+      "the basics of quantum mechanics",
+      "the basics of quantum physics"
+    ],
+    "source": "https://www.feynmanlectures.caltech.edu/III_01.html",
+    "reply": "Quantum mechanics predicts the probabilities of measurement outcomes. Think of firing electrons toward a screen, one electron at a time, through two narrow slits. Each electron leaves a single dot. After many trials, the dots form bands because the amplitudes for the two paths interfere. If a detector reliably records which slit each electron went through, those interference bands disappear. The detector physically interacts with the electron. A person doesn't have to watch for that to happen."
+  }
+]

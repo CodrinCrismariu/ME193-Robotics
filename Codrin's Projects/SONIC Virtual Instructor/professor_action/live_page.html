@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professor Chris</title>
+<style>
+  :root { --bg:#0f1a1c; --panel:#152427; --line:#2b4245; --text:#eef2e9; --muted:#9fb8b0; --accent:#a3dfc6; --warn:#f2c46d; --bad:#f08a7e; }
+  * { box-sizing:border-box }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, sans-serif; display:flex; flex-direction:column; }
+  .stage { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px; }
+  figure { position:relative; margin:0; background:var(--panel); border-radius:12px; overflow:hidden; min-height:0; }
+  iframe, #robot { width:100%; height:100%; border:0; display:block; }
+  #robot { object-fit:contain; background:#17292c; }
+  figcaption { position:absolute; left:10px; top:10px; background:#0f1a1ce6; padding:4px 9px; border-radius:6px; font-size:13px; color:var(--muted); pointer-events:none; }
+  #banner { position:absolute; left:50%; top:14px; transform:translateX(-50%); background:#0f1a1cf0; border:1px solid var(--line);
+            padding:8px 14px; border-radius:20px; font-size:16px; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; pointer-events:none; }
+  #banner.awake { border-color:var(--accent); color:var(--accent); }
+  #micStop { position:absolute; right:12px; bottom:12px; z-index:2; font:600 15px system-ui, sans-serif; color:#fff; background:#8a2f27;
+             border:1px solid var(--bad); border-radius:22px; padding:10px 16px; cursor:pointer; min-height:44px; }
+  #micStop.off { background:#1f4a3d; border-color:var(--accent); }
+  #micStop[hidden] { display:none; }
+  details.hood { margin:0 10px 10px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  details.hood > summary { cursor:pointer; padding:8px 12px; color:var(--muted); font-size:13px; list-style:none; }
+  details.hood > summary::before { content:"▸ "; } details.hood[open] > summary::before { content:"▾ "; }
+  .grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; padding:0 10px 10px; }
+  .cell { background:#0f1a1c; border-radius:8px; padding:8px 10px; min-width:0; }
+  .cell h3 { margin:0 0 4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .cell .v { font-size:14px; overflow-wrap:anywhere; }
+  .cell .s { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--line); margin-right:6px; vertical-align:middle; }
+  .on { background:var(--accent); } .warn { background:var(--warn); } .bad { background:var(--bad); }
+  code { font-size:12px; color:var(--accent); }
+  #typed { display:none; gap:8px; padding:0 10px 10px; }
+  #typed.show { display:flex; }
+  #typed input { flex:1; font:inherit; background:#0f1a1c; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  @media (max-width:900px) { .stage { grid-template-columns:1fr; } .grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <figure>
+    <iframe id="face" title="Professor face" src="/talk?welcome=off&amp;playback=prepared&amp;wake=chris" allow="autoplay; microphone; camera"></iframe>
+    <div id="banner">Click “Start the professor”, then say “Hey Chris, …”</div>
+    <button id="micStop" type="button" hidden>■ Stop listening</button>
+  </figure>
+  <figure><img id="robot" alt="Live SONIC simulation of a Unitree G1"><figcaption>Unitree G1 · SONIC · MuJoCo</figcaption></figure>
+</div>
+<form id="typed"><input id="typedText" placeholder="Typed test question (press / to hide)" maxlength="640"></form>
+<details class="hood" open>
+  <summary>Under the hood</summary>
+  <div class="grid">
+    <div class="cell"><h3>Camera · BlazeFace</h3><div class="v" id="cam"><span class="dot"></span>off</div><div class="s" id="camS">gaze follows the closest face</div></div>
+    <div class="cell"><h3>Wake phrase · Whisper</h3><div class="v" id="wake"><span class="dot"></span>waiting for “Hey Chris”</div><div class="s" id="heard">—</div></div>
+    <div class="cell"><h3>Language model · Uno Q</h3><div class="v" id="llm"><span class="dot"></span>—</div><div class="s" id="llmS">LFM2.5 1.2B</div></div>
+    <div class="cell"><h3>Tool calls</h3><div class="v" id="tools">—</div><div class="s" id="toolsS"></div></div>
+    <div class="cell"><h3>Motion · text to motion</h3><div class="v" id="motion">—</div><div class="s" id="motionS"></div></div>
+    <div class="cell"><h3>Voice · Pocket TTS</h3><div class="v" id="voice">—</div><div class="s" id="reply"></div></div>
+    <div class="cell"><h3>Controller · SONIC 50 Hz</h3><div class="v" id="ctrl">—</div><div class="s">physics in MuJoCo</div></div>
+    <div class="cell"><h3>MQTT · Uno Q</h3><div class="v" id="mqtt"><span class="dot"></span>—</div><div class="s"><code>ME193/q/codrin/cmd</code></div></div>
+  </div>
+</details>
+<script>
+const $ = id => document.getElementById(id);
+const dot = (cls) => `<span class="dot ${cls||''}"></span>`;
+const banner = $('banner');
+let awakeTimer = null;
+let micOn = false;
+const micStop = $('micStop');
+// Switches the face frame's microphone off (nothing is recorded or transcribed) or back on.
+micStop.addEventListener('click', () => {
+  micStop.disabled = true;
+  $('face').contentWindow.postMessage({source: 'professor-page', kind: 'mic', on: !micOn}, location.origin);
+  setTimeout(() => { micStop.disabled = false; }, 1500);
+});
+
+function setBanner(text, awake=false) {
+  banner.textContent = text;
+  banner.classList.toggle('awake', awake);
+}
+
+window.addEventListener('message', ({origin, data}) => {
+  if (origin !== location.origin || data?.source !== 'professor-voice') return;
+  if (data.kind === 'gaze') {
+    $('cam').innerHTML = !data.camera ? dot('warn') + 'camera off' :
+      data.face ? dot(data.near ? 'on' : 'warn') + (data.near ? 'someone close' : 'face far away') : dot() + 'no face';
+    $('camS').textContent = data.face ? `face ${(100*data.size).toFixed(1)}% of frame · x ${data.x.toFixed(2)} y ${data.y.toFixed(2)}` : 'gaze follows the closest face';
+  } else if (data.kind === 'heard') {
+    $('heard').textContent = `“${data.text}” · ${Math.round(data.decodeMs)} ms`;
+    $('wake').innerHTML = data.wake ? (data.near ? dot('on') + 'wake phrase heard' : dot('warn') + 'heard, but nobody close') : dot() + 'ignored (no “Hey Chris”)';
+  } else if (data.kind === 'awake') {
+    setBanner('Yes? I’m listening…', true);
+    clearTimeout(awakeTimer);
+    awakeTimer = setTimeout(() => setBanner('Say “Hey Chris, …”'), 7000);
+  } else if (data.kind === 'filler') {
+    $('voice').textContent = `filler “${data.text}”`;
+  } else if (data.kind === 'mic') {
+    micOn = data.on;
+    micStop.hidden = false;
+    micStop.disabled = false;
+    micStop.classList.toggle('off', !micOn);
+    micStop.textContent = micOn ? '■ Stop listening' : '● Resume listening';
+    $('wake').innerHTML = micOn ? dot() + 'waiting for “Hey Chris”' : dot('warn') + 'microphone off';
+    clearTimeout(awakeTimer);
+    setBanner(micOn ? 'Say “Hey Chris, …”' : 'Not listening · press Resume listening');
+  } else if (data.kind === 'question') {
+    clearTimeout(awakeTimer);
+    setBanner('“' + data.text + '”', true);
+  }
+});
+
+let lastId = null;
+async function poll() {
+  try {
+    const s = await fetch('/api/state', {cache: 'no-store'}).then(r => r.json());
+    const live = s.live || {};
+    const t = live.tutor || {};
+    if (!s.tutor_ready) $('llm').innerHTML = dot('warn') + 'connecting to the Uno Q…';
+    else if (s.state && s.state !== 'idle' && live.id === s.current) {
+      $('llm').innerHTML = dot('on') + (t.first_token_s != null ? `first token ${t.first_token_s.toFixed(2)} s · ${t.tokens} tokens` : 'thinking…');
+    } else $('llm').innerHTML = dot('on') + 'ready';
+    if (t.total_s) $('llmS').textContent = `LFM2.5 1.2B · ${(t.tokens / Math.max(.1, t.total_s - (t.first_token_s||0))).toFixed(1)} tok/s last reply`;
+    const tools = (live.tools || []).map(c => c.name + (c.arguments?.description ? `(${c.arguments.description})` : c.arguments?.text ? `(${c.arguments.text})` : c.value != null ? ` = ${c.value}°` : ''));
+    $('tools').textContent = tools.length ? tools.join(' · ') : (live.id ? 'speech only' : '—');
+    $('toolsS').textContent = live.source === 'mqtt' ? 'request came over MQTT' : '';
+    const acts = live.actions || [];
+    const last = acts[acts.length - 1];
+    $('motion').textContent = last ? `${last.description} · ${{playing:'moving', done:'done', error:'failed'}[last.state] || 'generating…'}` : 'co-speech gestures';
+    $('motionS').textContent = last ? [last.generate_s != null ? `generated in ${last.generate_s} s` : '', last.started_late_s ? `started ${last.started_late_s} s late` : '', last.error || ''].filter(Boolean).join(' · ') : '';
+    $('voice').textContent = s.state === 'idle' ? 'idle' : s.state;
+    $('reply').textContent = live.reply ? live.reply.slice(-160) : '';
+    $('ctrl').textContent = s.state === 'idle' ? 'listening stance' : (last && last.state === 'playing' ? 'action' : 'co-speech');
+    $('mqtt').innerHTML = s.mqtt_connected ? dot('on') + 'connected' : dot('warn') + 'not connected';
+    if (s.state === 'idle' && live.id && live.id !== lastId) { lastId = live.id; setTimeout(() => setBanner('Say “Hey Chris, …”'), 1500); }
+  } catch { $('llm').innerHTML = dot('bad') + 'demo server disconnected'; }
+  setTimeout(poll, 250);
+}
+
+const robot = $('robot');
+function updateRobot() { robot.src = '/robot.jpg?t=' + Date.now(); }
+robot.onload = () => setTimeout(updateRobot, 33);
+robot.onerror = () => setTimeout(updateRobot, 300);
+updateRobot();
+poll();
+
+// Hidden typed fallback for testing without a microphone: press "/".
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('typedText')) { e.preventDefault(); $('typed').classList.toggle('show'); $('typedText').focus(); }
+});
+$('typed').onsubmit = async e => {
+  e.preventDefault();
+  const prompt = $('typedText').value.trim();
+  if (!prompt) return;
+  $('typedText').value = '';
+  setBanner('“' + prompt + '”', true);
+  await fetch('/api/cmd', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({prompt, voice: 'professor', tutor: 'full'})});
+};
+</script>
+</body>
+</html>

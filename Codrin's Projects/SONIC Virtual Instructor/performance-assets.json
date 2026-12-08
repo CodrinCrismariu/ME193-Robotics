@@ -1,0 +1,98 @@
+[
+  {
+    "local": "semtalk/weights.zip",
+    "size": 1525439175,
+    "url": "https://huggingface.co/X-Zhang/SemTalk/resolve/623175ff159ba1f6a78b7efbfe865fdcc838a9f7/weights_semtalk_no_smplx.zip",
+    "sha256": "3686d826b86a4776cc94500c6514d777ed252eb20ac089517385a808b5f9ffe3"
+  },
+  {
+    "local": "semtalk/hubert/config.json",
+    "size": 1376,
+    "url": "https://huggingface.co/facebook/hubert-large-ls960-ft/resolve/ece5fabbf034c1073acae96d5401b25be96709d8/config.json",
+    "git": "2cd99ac14fa1cde977c292af904d66aaa607120f"
+  },
+  {
+    "local": "semtalk/hubert/preprocessor_config.json",
+    "size": 212,
+    "url": "https://huggingface.co/facebook/hubert-large-ls960-ft/resolve/ece5fabbf034c1073acae96d5401b25be96709d8/preprocessor_config.json",
+    "git": "36ebe8b7c1cc967b3059f0494ae8a1069dd67655"
+  },
+  {
+    "local": "semtalk/hubert/pytorch_model.bin",
+    "size": 1262057559,
+    "url": "https://huggingface.co/facebook/hubert-large-ls960-ft/resolve/ece5fabbf034c1073acae96d5401b25be96709d8/pytorch_model.bin",
+    "sha256": "9cf43abec3f0410ad6854afa4d376c69ccb364b48ddddfd25c4c5aa16398eab0"
+  },
+  {
+    "local": "semtalk/clip/config.json",
+    "size": 4186,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json",
+    "git": "a2a88b96561196777ca173b15309ea859f4d2ce0"
+  },
+  {
+    "local": "semtalk/clip/pytorch_model.bin",
+    "size": 605247071,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/pytorch_model.bin",
+    "sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f"
+  },
+  {
+    "local": "semtalk/clip/merges.txt",
+    "size": 524657,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/merges.txt",
+    "git": "bbfec752c9a675946c6dce106def6f35c882dcc2"
+  },
+  {
+    "local": "semtalk/clip/vocab.json",
+    "size": 862328,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/vocab.json",
+    "git": "182766ce89b439768edadda342519f33802f5364"
+  },
+  {
+    "local": "semtalk/clip/tokenizer.json",
+    "size": 2224041,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/tokenizer.json",
+    "git": "564c0ebd5ce29c4ee4864004aee693deadd3128c"
+  },
+  {
+    "local": "semtalk/clip/tokenizer_config.json",
+    "size": 592,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/tokenizer_config.json",
+    "git": "4fdaf6842dd5a725b940c92b6b692490ce59d548"
+  },
+  {
+    "local": "semtalk/clip/special_tokens_map.json",
+    "size": 389,
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/special_tokens_map.json",
+    "git": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae"
+  },
+  {
+    "local": "semtalk/vocabulary/weights/vocab.pkl",
+    "size": 13821361,
+    "url": "https://huggingface.co/datasets/haiyangliu0/BEAT2/resolve/8689ecb43513ba31964fd60e0ca69be02d3b0872/beat_english_v2.0.0/weights/vocab.pkl",
+    "sha256": "54fbcea7b19e0ee9b5c5836c85087a682d3a9513041091ce3e95d83eed0b2acd"
+  },
+  {
+    "local": "voice/MODEL_CARD",
+    "size": 1422,
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+    "git": "016d6253754956605be0cad5d4f5edc70215d223"
+  },
+  {
+    "local": "voice/en_US-hifi_tts_92-medium.onnx",
+    "size": 63221984,
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx",
+    "sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91"
+  },
+  {
+    "local": "voice/en_US-hifi_tts_92-medium.onnx.json",
+    "size": 6409,
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx.json",
+    "git": "afd3403b6b84f68c410cbfec87e7a3bbf1373b37"
+  },
+  {
+    "url": "https://huggingface.co/facebook/hubert-large-ls960-ft/resolve/ece5fabbf034c1073acae96d5401b25be96709d8/vocab.json",
+    "local": "semtalk/hubert/vocab.json",
+    "size": 291,
+    "git": "88181b954aa14df68be9b444b3c36585f3078c0a"
+  }
+]

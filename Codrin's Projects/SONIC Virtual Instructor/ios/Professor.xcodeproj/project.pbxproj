@@ -1,0 +1,304 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		193000000000000000000001 /* ProfessorApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000011 /* ProfessorApp.swift */;
+		};
+		193000000000000000000002 /* SpeechInput.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000012 /* SpeechInput.swift */;
+		};
+		193000000000000000000003 /* FaceSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000013 /* FaceSession.swift */;
+		};
+		193000000000000000000004 /* NativeProfessorFace.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000016 /* NativeProfessorFace.swift */;
+		};
+		193000000000000000000005 /* feedback-question.wav in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000017 /* feedback-question.wav */;
+		};
+		193000000000000000000006 /* portrait.png in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000018 /* portrait.png */;
+		};
+		193000000000000000000007 /* professor.glb in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 193000000000000000000019 /* professor.glb */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		193000000000000000000011 /* ProfessorApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ProfessorApp.swift;
+			sourceTree = "<group>";
+		};
+		193000000000000000000012 /* SpeechInput.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SpeechInput.swift;
+			sourceTree = "<group>";
+		};
+		193000000000000000000013 /* FaceSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FaceSession.swift;
+			sourceTree = "<group>";
+		};
+		193000000000000000000014 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		193000000000000000000015 /* Professor.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Professor.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		193000000000000000000016 /* NativeProfessorFace.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NativeProfessorFace.swift;
+			sourceTree = "<group>";
+		};
+		193000000000000000000017 /* feedback-question.wav */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = audio.wav;
+			path = "Resources/feedback-question.wav";
+			sourceTree = "<group>";
+		};
+		193000000000000000000018 /* portrait.png */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.png;
+			path = Resources/portrait.png;
+			sourceTree = "<group>";
+		};
+		193000000000000000000019 /* professor.glb */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = Resources/professor.glb;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		193000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		193000000000000000000031 = {
+			isa = PBXGroup;
+			children = (
+				193000000000000000000032 /* Professor */,
+				193000000000000000000033 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		193000000000000000000032 /* Professor */ = {
+			isa = PBXGroup;
+			children = (
+				193000000000000000000011 /* ProfessorApp.swift */,
+				193000000000000000000012 /* SpeechInput.swift */,
+				193000000000000000000013 /* FaceSession.swift */,
+				193000000000000000000014 /* Info.plist */,
+				193000000000000000000016 /* NativeProfessorFace.swift */,
+				193000000000000000000017 /* feedback-question.wav */,
+				193000000000000000000018 /* portrait.png */,
+				193000000000000000000019 /* professor.glb */,
+			);
+			path = Professor;
+			sourceTree = "<group>";
+		};
+		193000000000000000000033 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				193000000000000000000015 /* Professor.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		193000000000000000000041 /* Professor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 193000000000000000000092 /* Professor target configuration list */;
+			buildPhases = (
+				193000000000000000000061 /* Sources */,
+				193000000000000000000021 /* Frameworks */,
+				193000000000000000000051 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Professor;
+			productName = Professor;
+			productReference = 193000000000000000000015 /* Professor.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		193000000000000000000042 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					193000000000000000000041 = {
+						CreatedOnToolsVersion = 26.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 193000000000000000000091 /* Project configuration list */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 193000000000000000000031;
+			productRefGroup = 193000000000000000000033 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				193000000000000000000041 /* Professor */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		193000000000000000000051 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				193000000000000000000005 /* feedback-question.wav in Resources */,
+				193000000000000000000006 /* portrait.png in Resources */,
+				193000000000000000000007 /* professor.glb in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		193000000000000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				193000000000000000000001 /* ProfessorApp.swift in Sources */,
+				193000000000000000000002 /* SpeechInput.swift in Sources */,
+				193000000000000000000003 /* FaceSession.swift in Sources */,
+				193000000000000000000004 /* NativeProfessorFace.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		193000000000000000000081 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		193000000000000000000082 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		193000000000000000000083 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Professor/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.sonicinstructor.professor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		193000000000000000000084 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Professor/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.sonicinstructor.professor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		193000000000000000000091 /* Project configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				193000000000000000000081 /* Debug */,
+				193000000000000000000082 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		193000000000000000000092 /* Professor target configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				193000000000000000000083 /* Debug */,
+				193000000000000000000084 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 193000000000000000000042 /* Project object */;
+}

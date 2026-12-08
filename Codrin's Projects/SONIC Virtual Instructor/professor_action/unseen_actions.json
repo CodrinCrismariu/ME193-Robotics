@@ -1,0 +1,59 @@
+{
+  "scope": "Previously unseen labeled action families in the project's task-specific motion training. Baseline SONIC, MiniLM and the underlying unlabeled speaker motion do not provide a negative-label guarantee.",
+  "hold_seconds": 0.28,
+  "objectives": {
+    "fold": "Both palm centers cross the torso midline by at least 1.5 cm at chest height (11–33 cm above the torso origin), from 2 cm behind to 24 cm in front of the chest.",
+    "ears": "Each palm center is simultaneously within 10.5 cm of its matching side of the head mesh.",
+    "hips": "Both palm centers are simultaneously within 9.5 cm of the corresponding side of the pelvis, with both elbows at least 3.5 cm farther out.",
+    "shoulder": "The left palm center is within 10 cm of the right shoulder joint and across the torso midline."
+  },
+  "families": {
+    "fold": {
+      "aliases": [
+        "cross(?:ed|ing)? (?:my |your |both |the )?(?:arms|forearms)",
+        "fold(?:ed|ing)? (?:my |your |both |the )?(?:arms|forearms)",
+        "arms folded",
+        "forearms crossed"
+      ],
+      "prompts": [
+        "Cross both forearms over your chest and hold the pose.",
+        "Fold your arms across your chest for a moment."
+      ]
+    },
+    "ears": {
+      "aliases": [
+        "cover.{0,20}ears",
+        "hands.{0,12}(?:over|to|against).{0,15}ears",
+        "plug.{0,10}ears",
+        "cup.{0,12}ears",
+        "block.{0,15}ears"
+      ],
+      "prompts": [
+        "Cover both ears with your hands.",
+        "Put one palm over each ear and keep them there briefly."
+      ]
+    },
+    "hips": {
+      "aliases": [
+        "hands?.{0,12}(?:on|at|against).{0,15}(?:hips|waist)",
+        "arms akimbo",
+        "hands akimbo"
+      ],
+      "prompts": [
+        "Put both hands on your hips with your elbows out.",
+        "Rest a hand on each side of your waist with your elbows pointing out."
+      ]
+    },
+    "shoulder": {
+      "aliases": [
+        "touch.{0,25}shoulder",
+        "(?:left|opposite) hand.{0,22}(?:right|opposite) shoulder",
+        "tap.{0,20}shoulder"
+      ],
+      "prompts": [
+        "Touch your right shoulder with your left hand.",
+        "Reach across your chest with your left hand and tap your right shoulder."
+      ]
+    }
+  }
+}

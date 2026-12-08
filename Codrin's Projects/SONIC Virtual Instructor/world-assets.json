@@ -1,0 +1,128 @@
+[
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/LICENSE",
+    "local": "worldmodel/weights/LICENSE",
+    "size": 3730,
+    "git": "624d5c4a5fe3ded4c53be966b11e6236cccfb0c2"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/README.md",
+    "local": "worldmodel/weights/README.md",
+    "size": 1048,
+    "git": "3bfc622ac6e7ecd0db228ed3b36932d229493ee5"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/gslrm/ckpt_0000000000021125.pt",
+    "local": "worldmodel/weights/gslrm/ckpt_0000000000021125.pt",
+    "size": 3723107450,
+    "sha256": "705e9aa37c7ea964bb06f25db060c12676a93d9ce6a365ac8b50128a3dc12662"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/feature_extractor/preprocessor_config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/feature_extractor/preprocessor_config.json",
+    "size": 466,
+    "git": "fb1692ff11ed6b3dee0634f577193bb23c0d37ec"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/image_encoder/config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/image_encoder/config.json",
+    "size": 579,
+    "git": "5c44a45aa474237eea02f59bea1bcc28e80eb5ed"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/image_encoder/model.safetensors",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/image_encoder/model.safetensors",
+    "size": 1264217240,
+    "sha256": "ae616c24393dd1854372b0639e5541666f7521cbe219669255e865cb7f89466a"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/image_noising_scheduler/scheduler_config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/image_noising_scheduler/scheduler_config.json",
+    "size": 508,
+    "git": "ce5cd1494059543aca29037c2d3f9fc2d7f42ece"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/image_normalizer/config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/image_normalizer/config.json",
+    "size": 172,
+    "git": "a2306cb9f52e7542b218eb7ef690158e4a85f0be"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/image_normalizer/diffusion_pytorch_model.safetensors",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/image_normalizer/diffusion_pytorch_model.safetensors",
+    "size": 8368,
+    "sha256": "a726e7159498c008a99fad02cb52280065ee93432f2af192a8511b7ddcf997a3"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/model_index.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/model_index.json",
+    "size": 733,
+    "git": "b38f5f8942988a9ae72b1b5cba812d8f2036de22"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/scheduler/scheduler_config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/scheduler/scheduler_config.json",
+    "size": 533,
+    "git": "150d8ff83a9a5ecad77d5a06ac80c64adffed822"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/text_encoder/config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/text_encoder/config.json",
+    "size": 617,
+    "git": "016a8dbab6cdb5198df906a946b24fce0b5163b9"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/text_encoder/model.safetensors",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/text_encoder/model.safetensors",
+    "size": 680820392,
+    "sha256": "bc1827c465450322616f06dea41596eac7d493f4e95904dcb51f0fc745c4e13f"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/tokenizer/merges.txt",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/tokenizer/merges.txt",
+    "size": 524619,
+    "git": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/tokenizer/special_tokens_map.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/tokenizer/special_tokens_map.json",
+    "size": 460,
+    "git": "ae0c5be6f35217e51c4c000fd325d8de0294e99c"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/tokenizer/tokenizer_config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/tokenizer/tokenizer_config.json",
+    "size": 855,
+    "git": "bd2abe19377557ff5771584921f9b65fa041fef0"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/tokenizer/vocab.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/tokenizer/vocab.json",
+    "size": 1059962,
+    "git": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/unet/config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/unet/config.json",
+    "size": 2061,
+    "git": "daa1c8bad695cc13377814965d176b8e157d59c5"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/unet/diffusion_pytorch_model.safetensors",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/unet/diffusion_pytorch_model.safetensors",
+    "size": 3480822704,
+    "sha256": "2389a09216381a2020ac751c58735408feb4e76797c6f2393e66c7a0cedc1629"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/vae/config.json",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/vae/config.json",
+    "size": 826,
+    "git": "05ea5490a3f75de65f443c9a4fae6bb5da857847"
+  },
+  {
+    "url": "https://huggingface.co/wlyu/OpenFaceLift/resolve/3ebac9f8e2d791f02507b8aa61520e1ba379a115/mvdiffusion/pipeckpts/vae/diffusion_pytorch_model.safetensors",
+    "local": "worldmodel/weights/mvdiffusion/pipeckpts/vae/diffusion_pytorch_model.safetensors",
+    "size": 167335342,
+    "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a"
+  }
+]

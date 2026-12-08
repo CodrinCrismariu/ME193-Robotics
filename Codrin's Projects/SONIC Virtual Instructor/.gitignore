@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+assets/
+checkpoints/
+data/
+runs/
+logs/
+.gesture-env/
+.voice-env/
+.likeness-env/
+.world-env/
+.avatar-env/
+cluster/storage-archive-*/
+
+# Manim render caches (regenerated on render)
+film_manim/media/
+film_llm/tex_cache/

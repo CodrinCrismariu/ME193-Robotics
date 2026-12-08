@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1454" viewBox="0 0 1600 1454" role="img" aria-labelledby="title description"><title id="title">Virtual Instructor system architecture</title><desc id="description">Voice or typed input reaches the Uno Q tutor. Its answers and tool calls are routed on the laptop. Pocket TTS drives the professor face and learned co-speech motion. The body-language branch can use the local model or a separately tested Echo-G worker on Tufts. The compact action generator or an optional remote Kimodo worker supplies deliberate motion. The browser playback clock synchronizes a single SONIC-controlled G1 in MuJoCo. Three latency bars show measured onset times for a spoken question, a typed wave, and a typed narrated wave.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#516878" stroke-width="1.6"/></marker></defs><rect width="1600" height="1454" fill="#f7f8f6"/><g font-family="Segoe UI, Arial, sans-serif">
+<text x="52" y="46" font-size="17" font-weight="700" fill="#336b65" letter-spacing="2">ME193   /   ROBOTICS</text>
+<text x="50" y="108" font-size="54" font-weight="650" fill="#163443" >Virtual Instructor architecture</text>
+<text x="52" y="144" font-size="24" font-weight="400" fill="#496471" >Browser demo  ·  Architecture and measured time to first sound or movement</text>
+<rect x="52" y="185" width="430" height="150" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="73" y="215" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">BROWSER  →  LAPTOP</text>
+<text x="73" y="255" font-size="29" font-weight="650" fill="#183342" >Voice or typed request</text>
+<text x="73" y="288" font-size="21" font-weight="400" fill="#243b48" >Microphone → Whisper small.en (INT8)</text>
+<text x="73" y="315" font-size="21" font-weight="400" fill="#243b48" >Typed requests enter directly as text.</text>
+<rect x="585" y="185" width="430" height="150" rx="14" fill="#eaf5ee" stroke="#2a7564" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="606" y="215" font-size="15" font-weight="700" fill="#2a7564" letter-spacing="1.2">ARDUINO  UNO Q</text>
+<text x="606" y="255" font-size="29" font-weight="650" fill="#183342" >LFM2.5-1.2B-Instruct</text>
+<text x="606" y="288" font-size="21" font-weight="400" fill="#243b48" >4-bit language model writes replies</text>
+<text x="606" y="315" font-size="21" font-weight="400" fill="#243b48" >and proposes ordered tool calls.</text>
+<rect x="1118" y="185" width="430" height="150" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="1139" y="215" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">LAPTOP</text>
+<text x="1139" y="255" font-size="29" font-weight="650" fill="#183342" >Instructor service</text>
+<text x="1139" y="288" font-size="21" font-weight="400" fill="#243b48" >Checks tool names and arguments,</text>
+<text x="1139" y="315" font-size="21" font-weight="400" fill="#243b48" >then dispatches speech and actions.</text>
+<path d="M482 258 H582" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1015 258 H1115" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1333 335 V368 H267 V401" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1333 368 V401" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1333" cy="368" r="4.3" fill="#516878"/>
+<text x="284" y="393" font-size="17" font-weight="400" fill="#516878" >reply text</text>
+<text x="1350" y="393" font-size="17" font-weight="400" fill="#516878" >move(description)</text>
+<rect x="52" y="404" width="430" height="172" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="73" y="434" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">LAPTOP   /   VOICE</text>
+<text x="73" y="474" font-size="29" font-weight="650" fill="#183342" >Pocket TTS</text>
+<text x="73" y="507" font-size="21" font-weight="400" fill="#243b48" >The distilled professor voice</text>
+<text x="73" y="534" font-size="21" font-weight="400" fill="#243b48" >synthesizes each reply.</text>
+<rect x="585" y="404" width="430" height="172" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="606" y="430" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">BODY LANGUAGE  /  AUDIO + WORDS</text>
+<text x="606" y="465" font-size="26" font-weight="650" fill="#183342">Local co-speech diffusion</text>
+<text x="606" y="491" font-size="20" fill="#243b48">Default in the laptop browser demo</text>
+<path d="M606 504 H994" fill="none" stroke="#b8cbc8" stroke-dasharray="4 4"/>
+<text x="606" y="536" font-size="26" font-weight="700" fill="#245c55">Echo-G</text>
+<text x="606" y="562" font-size="20" fill="#243b48">GPU alternative tested on Tufts L40S</text>
+<rect x="1118" y="404" width="430" height="172" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="1139" y="434" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">LAPTOP   /   ACTION</text>
+<text x="1139" y="474" font-size="29" font-weight="650" fill="#183342" >Action diffusion</text>
+<text x="1139" y="507" font-size="21" font-weight="400" fill="#243b48" >Default generator uses free-text cues.</text>
+<text x="1139" y="534" font-size="21" font-weight="400" fill="#243b48" >Optional replacement on Tufts GPU</text>
+<text x="1139" y="561" font-size="21" font-weight="400" fill="#243b48" >is the full Kimodo-G1 model.</text>
+<path d="M482 487 H582" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="492" y="473" font-size="17" font-weight="400" fill="#516878" >speech</text>
+<path d="M267 576 V651" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M800 576 V651" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1333 576 V609 H960 V651" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="982" y="599" font-size="17" font-weight="400" fill="#516878" >requested trajectory</text>
+<rect x="52" y="654" width="430" height="157" rx="14" fill="#fbf5e9" stroke="#77633c" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="73" y="684" font-size="15" font-weight="700" fill="#77633c" letter-spacing="1.2">BROWSER   /   PLAYBACK</text>
+<text x="73" y="724" font-size="29" font-weight="650" fill="#183342" >Professor face and voice</text>
+<text x="73" y="757" font-size="21" font-weight="400" fill="#243b48" >Plays speech and animates the mouth.</text>
+<text x="73" y="784" font-size="21" font-weight="400" fill="#243b48" >Reports audio time and speech activity.</text>
+<rect x="585" y="654" width="430" height="157" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="606" y="684" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">LAPTOP   /   MOTION COORDINATION</text>
+<text x="606" y="724" font-size="29" font-weight="650" fill="#183342" >Motion blending</text>
+<text x="606" y="757" font-size="21" font-weight="400" fill="#243b48" >A move leads on its active joints.</text>
+<text x="606" y="784" font-size="21" font-weight="400" fill="#243b48" >Free shoulders can follow speech.</text>
+<rect x="1118" y="654" width="430" height="157" rx="14" fill="#fff" stroke="#285966" stroke-opacity=".46" stroke-width="1.7"/>
+<text x="1139" y="684" font-size="15" font-weight="700" fill="#285966" letter-spacing="1.2">LAPTOP   /   ROBOT SIMULATION</text>
+<text x="1139" y="724" font-size="29" font-weight="650" fill="#183342" >SONIC → MuJoCo G1</text>
+<text x="1139" y="757" font-size="21" font-weight="400" fill="#243b48" >Tracks the blended motion at 50 Hz.</text>
+<text x="1139" y="784" font-size="21" font-weight="400" fill="#243b48" >Measured pose feeds the next transition.</text>
+<path d="M482 726 H582" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="501" y="712" font-size="17" font-weight="400" fill="#516878" >clock</text>
+<path d="M1015 726 H1115" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1333 811 V841" fill="none" stroke="#516878" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="52" y="844" width="1496" height="62" rx="12" fill="#eaf0f2" stroke="#bac8cd"/>
+<text x="74" y="883" font-size="16" font-weight="700" fill="#355864" letter-spacing="1.2">BROWSER</text>
+<text x="204" y="884" font-size="21" font-weight="400" fill="#243b48" >The live page shows the simulated G1 beside the professor face, with the transcript, proposed calls and execution results.</text>
+<text x="53" y="947" font-size="19" font-weight="700" fill="#173844" >Deployment boundary</text>
+<text x="276" y="947" font-size="20" font-weight="400" fill="#243b48" >The physical G1 Jetson is the intended motion host. This profile runs the controller and physics on the laptop.</text>
+<text x="53" y="978" font-size="19" font-weight="700" fill="#173844" >Device tools</text>
+<text x="276" y="978" font-size="19" font-weight="400" fill="#243b48" >LED matrix, IMU yaw and MQTT acknowledgment belong to the hardware workflow. The private demo runs without a broker.</text>
+<rect x="303.80" y="199" width="160.20" height="23" rx="7" fill="#edf0e9"/><text x="383.9" y="216" text-anchor="middle" font-weight="650" font-size="14" fill="#294f42">A · 19% to planning</text><rect x="821.20" y="199" width="175.80" height="23" rx="7" fill="#edf0e9"/><text x="909.1" y="216" text-anchor="middle" font-weight="650" font-size="14" fill="#294f42">A · 45% incl. routing</text><rect x="271.60" y="418" width="191.40" height="23" rx="7" fill="#edf0e9"/><text x="367.3" y="435" text-anchor="middle" font-weight="650" font-size="14" fill="#294f42">A · 14% first synthesis</text><rect x="1369.80" y="418" width="160.20" height="23" rx="7" fill="#edf0e9"/><text x="1449.9" y="435" text-anchor="middle" font-weight="650" font-size="14" fill="#294f42">B · 16% to movement</text><g id="latency-breakdown"><path d="M52 1004 H1548" stroke="#bbc9c9" stroke-width="1.5"/><text x="52" y="1048" text-anchor="start" font-weight="650" font-size="36" fill="#183342">Where the wait goes</text><text x="52" y="1083" text-anchor="start" font-weight="400" font-size="21" fill="#183342">Each bar totals 100% of elapsed time from request submission to the first audible word or start of movement.</text><text x="53" y="1131" text-anchor="start" font-weight="750" font-size="20" fill="#29675d">A</text><text x="83" y="1131" text-anchor="start" font-weight="650" font-size="22" fill="#183342">Spoken question  →  audio</text><text x="507" y="1131" text-anchor="end" font-weight="650" font-size="22" fill="#183342">4.90 s</text><rect x="550.00" y="1109" width="189.43" height="31" rx="0" fill="#29675d"/><text x="645.2162823913487" y="1132" text-anchor="middle" font-weight="700" font-size="18" fill="white">19%</text><rect x="740.43" y="1109" width="446.25" height="31" rx="0" fill="#43869a"/><text x="964.0588655376455" y="1132" text-anchor="middle" font-weight="700" font-size="18" fill="white">45%</text><rect x="1187.69" y="1109" width="356.31" height="31" rx="0" fill="#927446"/><text x="1366.3425831462969" y="1132" text-anchor="middle" font-weight="700" font-size="18" fill="white">36%</text><text x="550" y="1166" text-anchor="start" font-weight="400" font-size="19" fill="#183342">Input to planning  0.94 s    ·    Planning to synthesis  2.20 s    ·    Synthesis phase to first word  1.76 s</text><text x="53" y="1209" text-anchor="start" font-weight="750" font-size="20" fill="#29675d">B</text><text x="83" y="1209" text-anchor="start" font-weight="650" font-size="22" fill="#183342">Typed wave  →  movement</text><text x="507" y="1209" text-anchor="end" font-weight="650" font-size="22" fill="#183342">5.11 s</text><rect x="550.00" y="1187" width="838.78" height="31" rx="0" fill="#29675d"/><text x="969.8903895087101" y="1210" text-anchor="middle" font-weight="700" font-size="18" fill="white">84%</text><rect x="1389.78" y="1187" width="154.22" height="31" rx="0" fill="#43869a"/><text x="1467.39038950871" y="1210" text-anchor="middle" font-weight="700" font-size="18" fill="white">16%</text><text x="550" y="1244" text-anchor="start" font-weight="400" font-size="19" fill="#183342">Request to motion generation  4.31 s    ·    Generation to movement  0.80 s</text><text x="53" y="1287" text-anchor="start" font-weight="750" font-size="20" fill="#29675d">C</text><text x="83" y="1287" text-anchor="start" font-weight="650" font-size="22" fill="#183342">Typed narrated wave  →  audio</text><text x="507" y="1287" text-anchor="end" font-weight="650" font-size="22" fill="#183342">7.81 s</text><rect x="550.00" y="1265" width="658.81" height="31" rx="0" fill="#29675d"/><text x="879.9042893725992" y="1288" text-anchor="middle" font-weight="700" font-size="18" fill="white">66%</text><rect x="1209.81" y="1265" width="143.35" height="31" rx="0" fill="#43869a"/><text x="1281.981113956466" y="1288" text-anchor="middle" font-weight="700" font-size="18" fill="white">15%</text><rect x="1354.15" y="1265" width="189.85" height="31" rx="0" fill="#927446"/><text x="1449.5768245838667" y="1288" text-anchor="middle" font-weight="700" font-size="18" fill="white">19%</text><text x="550" y="1322" text-anchor="start" font-weight="400" font-size="19" fill="#183342">Request to synthesis  5.18 s    ·    Preparation to ready  1.13 s    ·    Ready to first word  1.50 s</text><text x="52" y="1351" text-anchor="start" font-weight="400" font-size="19" fill="#183342">Dec 2 benchmark  ·  A and B are single turns. C averages two short turns. Motion generation overlapped narration in C (1.02 s on average).</text><text x="52" y="1377" text-anchor="start" font-weight="400" font-size="19" fill="#183342">A includes 0.69 s of first-clip TTS within the 36% phase. Co-speech, blending and simulation have no separately timed startup share here.</text><path d="M52 1395 H1548" stroke="#bccbc9"/>
+<text x="52" y="1431" font-size="21" font-weight="700" fill="#245c55">Echo-G benchmark</text>
+<text x="264" y="1431" font-size="20" fill="#243b48">0.25–0.26 s per 3.38–3.76 s speech clip on a warm L40S (about 7% of clip duration). Jetson timing is unmeasured.</text>
+</g></g></svg>

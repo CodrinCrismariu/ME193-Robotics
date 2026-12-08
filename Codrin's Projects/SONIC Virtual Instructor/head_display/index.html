@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#172425"><title>Professor</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body,canvas{width:100%;height:100%;margin:0;overflow:hidden}body{background:#172425;font:17px system-ui;color:#fff}
+canvas{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+#gate,#notice{position:fixed;left:50%;bottom:max(6vh,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;max-width:90vw}
+#gate{font:inherit;padding:.7em 1.2em;border:1px solid #aec3b9;border-radius:2em;background:#213330;color:#fff;cursor:pointer}
+#notice{bottom:max(16vh,calc(env(safe-area-inset-bottom) + 6rem));background:#213330;padding:.45em .8em;border-radius:.5em} [hidden]{display:none!important}
+#laptopControls{position:fixed;left:50%;bottom:max(3vh,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3em .5em;width:max-content;max-width:94vw;padding:.5em .65em .5em .9em;border-radius:1.1em;background:#182b2aeb}
+#laptopControls button{font:inherit;font-size:.82em;color:#fff;background:#314b48;border:1px solid #91aca1;border-radius:2em;padding:.46em .75em;cursor:pointer;min-height:36px}
+#cameraToggle[aria-pressed=true]{border-color:#b7dbb0}#cameraToggle[aria-pressed=true]::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.45em;border-radius:50%;background:#a7d8a0}
+#micStatus{font-size:.87em}#heard{flex-basis:100%;text-align:center;color:#d6e2db;font-size:.78em;max-width:min(54ch,85vw);overflow-wrap:break-word}#heard:empty{display:none}
+</style></head><body><canvas aria-label="Animated professor. After enabling sound, hold the face to record the Uno Q microphone; release to send."></canvas>
+<div id="laptopControls" hidden><span id="micStatus" role="status"></span><button id="micToggle" aria-pressed="false">Enable mic</button><button id="stopReply" type="button" hidden>Stop reply</button><button id="cameraToggle" aria-label="Look toward people with the camera" aria-pressed="false" hidden>Enable gaze</button><span id="heard"></span></div>
+<button id="gate" disabled>Opening face…</button><output id="notice" aria-live="polite" hidden></output><script defer src="/face.js?v=display1"></script></body></html>

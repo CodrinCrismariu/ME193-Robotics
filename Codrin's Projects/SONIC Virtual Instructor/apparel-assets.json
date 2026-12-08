@@ -1,0 +1,62 @@
+[
+  {
+    "file": "human.obj",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj",
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  },
+  {
+    "file": "rig.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/rigs/default.mhskel",
+    "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24"
+  },
+  {
+    "file": "default_weights.mhw",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/rigs/default_weights.mhw",
+    "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+  },
+  {
+    "file": "male_casualsuit01.obj",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit01/male_casualsuit01.obj",
+    "sha256": "7994ee5dd0e4d300302c9098e84be08770e9e4077101c3f0f19a79d25c2a851e"
+  },
+  {
+    "file": "male_casualsuit01.mhclo",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit01/male_casualsuit01.mhclo",
+    "sha256": "c5cd932fa410618f33dcf284ef5392fe3feb819b288480bbd5d3a29e1d9ad673"
+  },
+  {
+    "file": "male_casualsuit01_diffuse.png",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+    "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
+  },
+  {
+    "file": "male_casualsuit06.obj",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit06/male_casualsuit06.obj",
+    "sha256": "fdd06d0e7d07a1e0928a64824ad073e6b0a56128ad7ce525575b383e4ecc908a"
+  },
+  {
+    "file": "male_casualsuit06.mhclo",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit06/male_casualsuit06.mhclo",
+    "sha256": "79752495a7d6277df69501c7a0ca0d775df92a921648caea10c463389047d180"
+  },
+  {
+    "file": "male_casualsuit06_diffuse.png",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
+    "sha256": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344"
+  },
+  {
+    "file": "shoes02.obj",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/shoes02/shoes02.obj",
+    "sha256": "2d9648c6497076c43ed851b176a175f8891de4530c7402e2518ff4d155c7d418"
+  },
+  {
+    "file": "shoes02.mhclo",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/shoes02/shoes02.mhclo",
+    "sha256": "af7c5acbb08a0ceba734e00dd2bf36ac7df4133d2f8720c9aeb8e49e48604a76"
+  },
+  {
+    "file": "shoes02_diffuse.png",
+    "url": "https://download.tuxfamily.org/makehuman/assets/1.2/base/clothes/shoes02/shoes02_diffuse.png",
+    "sha256": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0"
+  }
+]

@@ -1,0 +1,137 @@
+{
+ "0.0": {
+  "take": "b0s0a0t1",
+  "score": 1.0,
+  "heard": "This is Chris's retirement plan."
+ },
+ "0.1": {
+  "take": "b0s1a0t1",
+  "score": 0.952,
+  "heard": "A robot teacher built from a laptop, an Arduino UNO -Q, and a simulated unitry G1 humanoid."
+ },
+ "1.0": {
+  "take": "b1s0a0t0",
+  "score": 0.965,
+  "heard": "A student near the camera says, hey Chris, bow, and then explain torque."
+ },
+ "1.1": {
+  "take": "b1s1a0t1",
+  "score": 1.0,
+  "heard": "whisper on the laptop turns the speech into text and sends it to the UNOQ."
+ },
+ "1.2": {
+  "take": "b1s2a0t0",
+  "score": 1.0,
+  "heard": "Commands can also arrive over the network through MQTT."
+ },
+ "2.0": {
+  "take": "b2s0a0t2",
+  "score": 0.881,
+  "heard": "On the UNOQ runs a language model with 1 .2 billion parameters"
+ },
+ "2.1": {
+  "take": "b2s1a0t0",
+  "score": 0.804,
+  "heard": "We fine -tuned it with Laura on about 1200 example replies."
+ },
+ "2.2": {
+  "take": "b2s2a0t1",
+  "score": 0.838,
+  "heard": "Now its replies are much shorter and it calls a tool when needed 24 times out of 25."
+ },
+ "3.0": {
+  "take": "b3s0a0t2",
+  "score": 1.0,
+  "heard": "It's skills are tools."
+ },
+ "3.1": {
+  "take": "b3s1a0t2",
+  "score": 0.978,
+  "heard": "display rights on the LED matrix, read Yaw reports the heading from the simulated IMU, and this request uses move."
+ },
+ "4.0": {
+  "take": "b4s0a0t0",
+  "score": 0.957,
+  "heard": "On the laptop, a diffusion model turns noise into 10 candidate motions."
+ },
+ "4.1": {
+  "take": "b4s1a0t2",
+  "score": 1.0,
+  "heard": "Each is checked for the action and for balance, and the best one wins."
+ },
+ "4.2": {
+  "take": "b4s2a0t2",
+  "score": 1.0,
+  "heard": "Then Sonic, a learned whole body controller makes the simulated robot follow it without falling."
+ },
+ "5.0": {
+  "take": "b5s0a0t0",
+  "score": 1.0,
+  "heard": "The voice is a clone."
+ },
+ "5.1": {
+  "take": "b5s1a0t0",
+  "score": 0.948,
+  "heard": "Quen 3, TTS, a large speech model. Heard five seconds of my voice and read hundreds of new lines."
+ },
+ "5.2": {
+  "take": "b5s2a0t1",
+  "score": 0.859,
+  "heard": "Then we fine -tuned Pocket TTS, a small fast model, on 640 of them with LoRa."
+ },
+ "5.3": {
+  "take": "b5s3a0t0",
+  "score": 1.0,
+  "heard": "It also trained with partly generated audio history to cope with its own mistakes."
+ },
+ "5.4": {
+  "take": "b5s4a0t2",
+  "score": 1.0,
+  "heard": "Now it runs live on the laptop and the audio drives the lips."
+ },
+ "6.0": {
+  "take": "b6s0a0t2",
+  "score": 1.0,
+  "heard": "The face is a 3D model drawn live in the browser."
+ },
+ "6.1": {
+  "take": "b6s1a0t2",
+  "score": 1.0,
+  "heard": "It started from a pre -made blender model, reshaped to match an original picture of me."
+ },
+ "6.2": {
+  "take": "b6s2a0t1",
+  "score": 1.0,
+  "heard": "Ten blend shapes move the jaw, lips, and eyelids and a speech model drives them straight from the audio."
+ },
+ "6.3": {
+  "take": "b6s3a0t1",
+  "score": 1.0,
+  "heard": "With the webcam on, the eyes follow the viewer."
+ },
+ "7.0": {
+  "take": "b7s0a0t0",
+  "score": 1.0,
+  "heard": "The timing follows the request."
+ },
+ "7.1": {
+  "take": "b7s1a0t2",
+  "score": 0.925,
+  "heard": "Bow, and then explain. Speech waits until the bow is nearly done."
+ },
+ "7.2": {
+  "take": "b7s2a0t1",
+  "score": 0.951,
+  "heard": "Bow while explaining speech and motion overlap."
+ },
+ "8.0": {
+  "take": "b8s0a0t2",
+  "score": 1.0,
+  "heard": "Over MQTT, the UNOQ also reports its status, and when asked, replies with, I am done, or the robot's yaw."
+ },
+ "8.1": {
+  "take": "b8s1a0t2",
+  "score": 1.0,
+  "heard": "And that is Chris's retirement plan."
+ }
+}

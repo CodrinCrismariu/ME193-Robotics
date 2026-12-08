@@ -1,0 +1,17 @@
+[Unit]
+Description=SONIC Virtual Instructor LFM tutor
+
+[Service]
+Type=exec
+WorkingDirectory=%h/sonic-instructor
+RuntimeDirectory=sonic-instructor-tutor
+RuntimeDirectoryMode=0700
+UMask=0077
+Nice=8
+ExecStart=%h/sonic-instructor/bin/llama-b12847/llama-server -m %h/sonic-instructor/models/LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf --host 127.0.0.1 --port 18487 -t 4 -tb 4 -c 2048 -np 1 -b 128 --no-webui --poll 0 --poll-batch 0 --no-warmup --slot-save-path %t/sonic-instructor-tutor --log-disable
+ExecStartPost=/usr/bin/timeout 50 /bin/sh -c 'until /usr/bin/curl -fs --max-time 1 -o /dev/null http://127.0.0.1:18487/health; do sleep 0.25; done'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
